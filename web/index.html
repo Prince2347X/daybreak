@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Daybreak — Morning handover</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to the ledger</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="brand" href="#top" aria-label="Daybreak, back to top">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M7 24a9 9 0 0 1 18 0z" fill="#e8591a"/>
+        <g stroke="#e8591a" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M16 11.5V7.5"/><path d="M8.6 14.6 5.8 11.8"/><path d="M23.4 14.6l2.8-2.8"/>
+          <path d="M5.4 19.4 2.6 18.2"/><path d="M26.6 19.4l2.8-1.2"/>
+        </g>
+        <g stroke="#18130f" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M2 24h28"/><path d="M7 27.3h18"/><path d="M12 30.4h8"/>
+        </g>
+      </svg>
+      <span class="brand__word">Daybreak</span>
+    </a>
+    <p class="mast__meta">Mutation crew handover <span aria-hidden="true">/</span> SaaS billing</p>
+    <div class="mast__tools">
+      <button type="button" class="btn btn--listen" id="listen" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3 8h3l5-4v12l-5-4H3z" fill="currentColor"/><path d="M14 7.2a4 4 0 0 1 0 5.6M16.2 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span id="listen-label">Listen to brief</span>
+      </button>
+      <button type="button" class="btn" id="print">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M5 7V3h10v4M5 14H3V8h14v6h-2M5 11h10v6H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Print</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__text">
+      <p class="eyebrow">
+        <span id="eb-date">—</span>
+        <span id="eb-mode" class="tag">—</span>
+        <span id="eb-state">—</span>
+        <span id="eb-updated"></span>
+      </p>
+      <h1 id="h1"><span class="h1__l">Good</span> <span class="h1__l">morning<span class="dot">.</span></span></h1>
+
+      <div class="lede" id="lede" aria-live="polite"></div>
+
+      <dl class="figures" id="figures">
+        <div class="fig fig--protected"><dt>Newly protected</dt><dd id="fig-protected">0</dd><dd class="fig__sub">verified test proposed</dd></div>
+        <div class="fig fig--caught"><dt>Already covered</dt><dd id="fig-caught">0</dd><dd class="fig__sub">caught by baseline</dd></div>
+        <div class="fig fig--open"><dt>Unresolved</dt><dd id="fig-open">0</dd><dd class="fig__sub" id="fig-open-sub">unproven or failed</dd></div>
+        <div class="fig fig--gate"><dt>Gate</dt><dd id="fig-gate">—</dd><dd class="fig__sub" id="fig-gate-sub">decision</dd></div>
+      </dl>
+
+      <section class="decision" id="decision" aria-labelledby="dec-h">
+        <h2 id="dec-h" class="label">Gate decision</h2>
+        <p class="decision__word" id="dec-word">Pending</p>
+        <p class="decision__line" id="dec-line"></p>
+        <a id="dec-link" class="link" target="_blank" rel="noopener noreferrer" hidden>Open gate in Sonar ↗</a>
+      </section>
+    </div>
+
+    <figure class="plate">
+      <svg id="art" role="img" aria-label="Woodcut landscape: a vivid orange sun rising over layered dark teal mountains, a pine forest, birds and clouds" preserveAspectRatio="xMidYMid slice"></svg>
+      <figcaption><span>Plate I</span> First light over the billing hills <span class="plate__note" id="plate-note"></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="timeline" aria-labelledby="tl-h">
+    <header class="sec__head">
+      <span class="sec__no" aria-hidden="true">01</span>
+      <h2 id="tl-h" class="sec__title">The night, segment by segment</h2>
+      <p class="sec__meta" id="tl-meta"></p>
+    </header>
+    <div class="tl" id="tl">
+      <div class="tl__bar" id="tl-bar" role="list" aria-label="Results in time order"></div>
+      <div class="tl__axis" id="tl-axis" aria-hidden="true"></div>
+      <div class="tl__labels" id="tl-labels" aria-hidden="true"><span id="tl-start"></span><span id="tl-dur"></span><span id="tl-end"></span></div>
+      <p class="tl__readout" id="tl-readout" aria-live="off">Hover or focus a segment to inspect it.</p>
+      <ul class="legend" id="legend" aria-label="Legend"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="ledger" aria-labelledby="lg-h">
+    <header class="sec__head">
+      <span class="sec__no" aria-hidden="true">02</span>
+      <h2 id="lg-h" class="sec__title">Ledger of mutants</h2>
+      <p class="sec__meta" id="lg-count" role="status"></p>
+    </header>
+    <div class="filters" id="filters" role="group" aria-label="Filter by outcome"></div>
+    <div class="lg-cols" aria-hidden="true"><span>No.</span><span>Mutant</span><span>Outcome</span><span>Next action</span><span>Time</span><span></span></div>
+    <ol class="rows" id="rows"></ol>
+    <p class="empty" id="rows-empty" hidden>No results yet. The ledger fills as the crew reports.</p>
+  </section>
+
+  <section class="sec" id="events" aria-labelledby="ev-h">
+    <header class="sec__head">
+      <span class="sec__no" aria-hidden="true">03</span>
+      <h2 id="ev-h" class="sec__title">Event log</h2>
+      <p class="sec__meta" id="ev-meta"></p>
+    </header>
+    <details class="log" id="log">
+      <summary><span id="log-summary">Show event log</span></summary>
+      <ol class="log__list" id="log-list"></ol>
+      <p class="empty" id="log-empty" hidden>No events recorded yet.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Daybreak · Proposed tests are pending human review. Nothing on this page has been merged.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

@@ -6,7 +6,10 @@
     "test": "node --test test/*.test.mjs",
     "demo": "node src/shift.mjs rehearsal",
     "live": "node --env-file=.env src/shift.mjs live",
-    "night": "node --env-file=.env src/shift.mjs night"
+    "night": "node --env-file=.env src/shift.mjs night",
+    "audit": "node src/audit.mjs",
+    "review": "node --env-file=.env src/export.mjs",
+    "crash": "node --test --test-name-pattern=\"process interruption\" test/crew.test.mjs"
   },
   "keywords": [],
   "author": "",
