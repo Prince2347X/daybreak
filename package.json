@@ -1,0 +1,23 @@
+{
+  "name": "daybreak",
+  "version": "1.0.0",
+  "description": "An overnight mutation testing crew",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/shift.mjs rehearsal",
+    "live": "node --env-file=.env src/shift.mjs live",
+    "night": "node --env-file=.env src/shift.mjs night"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
