@@ -28,7 +28,7 @@ export function edition(root, settings) {
   if (settings.signature !== state.signature || !verify(state.events)) {
     throw new Error('Run inputs or event chain changed. Choose a new SHIFT_ID.')
   }
-  for (const name of ['index.html','style.css','report.js']) {
+  for (const name of ['index.html','style.css','queue.js','report.js']) {
     copyFileSync(join('web',name),join(folder,name))
   }
   function publish() {

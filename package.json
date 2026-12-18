@@ -9,7 +9,8 @@
     "night": "node --env-file=.env src/shift.mjs night",
     "audit": "node src/audit.mjs",
     "review": "node --env-file=.env src/export.mjs",
-    "crash": "node --test --test-name-pattern=\"process interruption\" test/crew.test.mjs"
+    "crash": "node --test --test-name-pattern=\"process interruption\" test/crew.test.mjs",
+    "share": "node src/share.mjs"
   },
   "keywords": [],
   "author": "",

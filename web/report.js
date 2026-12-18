@@ -23,7 +23,7 @@
   const total = Math.max(rows.length, Number.isSafeInteger(shift.total) ? shift.total : 0);
   const remaining = total - rows.length;
   const counts = Object.fromEntries([...outcomes.keys()].map((key) => [key, rows.filter((row) => row.status === key).length]));
-  const date = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const date = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const time = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
   const stamp = (value) => typeof value === 'string' ? Date.parse(value) : NaN;
   const clock = (value) => Number.isFinite(value) ? time.format(value) : '—';
@@ -59,15 +59,37 @@
     ? 'All reported Sonar gates passed. Proposed tests still need human review.'
     : `${gated.length} of ${rows.length} reported gates passed. No final pass recorded.`;
   const unresolved = counts.review + counts.error;
-  const headline = rows.length
-    ? `${plural(counts.protected, 'mutation')} newly protected by verified proposed tests, pending human review; ${counts.caught} already caught by baseline coverage. ${unresolved} unresolved (${counts.review} unproven, ${counts.error} failed).${remaining ? ` ${plural(remaining, 'result')} still to report.` : ''}`
-    : `${remaining ? `Waiting for ${plural(remaining, 'result')}.` : 'No mutation results have been reported yet.'} Verified proposals, existing coverage, and unresolved work will appear here.`;
+  const lead = rows.find(r => r.status === 'protected');
+  const trial = lead?.details?.proof?.trials?.[0];
+  const isTrial = lead?.id === 'trial-expiry' && lead.candidate?.args?.[0] === 14 &&
+    trial?.original === false && trial.mutant === true;
+  const story = isTrial ? 'On day 14, the original rule denied trial access. A simulated change allowed it. The proposed test caught the difference.'
+    : lead ? 'A proposed test caught a simulated change to this rule. ' + lead.title + '.'
+    : rows.length ? 'No new regression tests were verified.' : 'Waiting for the first result.';
+  const priority = counts.error ? 'Inspect the failed checks first.' : counts.review ? 'Investigate the unproven cases first.'
+    : lead ? 'Review the proposed tests.' : remaining ? 'More results are due.' : 'No tests need review.';
+  const block = gate === 'FAIL' ? 'Export held. Sonar failed.' : gate === 'Pending' ? 'Export held. Sonar unconfirmed.'
+    : mode === 'rehearsal' ? 'Rehearsal only.' : 'Sonar passed. Export requires a fresh check.';
+  put('hold', block);
+  if (lead) put('h1', isTrial ? 'The day 14 test we missed' : 'A gap in the tests');
+  put('next', unresolved ? 'Inspect unresolved cases' : lead ? 'Review proposed tests' : 'View the ledger');
+  if (!unresolved && !lead) $('next').href = '#ledger';
+  const brief = story + ' ' + rows.length + ' of ' + total + ' cases reported. ' + priority;
+  function narration() {
+    const reader = $('reader').value.trim();
+    const text = 'Good morning' + (reader ? ', ' + reader : '') + '. ' + run + '. ' + brief +
+      ' ' + counts.protected + ' proposed tests. ' + counts.caught + ' already covered. ' +
+      counts.error + ' failed. ' + counts.review + ' unproven. ' + block + ' Nothing was merged.';
+    put('script', text);
+    return text;
+  }
+  $('reader').addEventListener('input', narration);
+  narration();
   put('eb-date', Number.isFinite(startStamp) ? date.format(startStamp) : 'Morning handover');
   put('eb-mode', run);
   $('eb-mode').dataset.mode = mode;
-  put('eb-state', mode === 'unknown' ? '' : shift.finished ? 'Run complete' : 'In progress');
+  put('eb-state', mode === 'unknown' ? '' : shift.finished ? 'Run complete' : 'Partial snapshot');
   put('eb-updated', Number.isFinite(updateStamp) ? `Updated ${clock(updateStamp)} UTC` : '');
-  const brief = `${headline} Sonar gate: ${gate.toLowerCase()}.`;
   put('lede', brief);
   put('fig-protected', counts.protected);
   put('fig-caught', counts.caught);
@@ -98,7 +120,7 @@
         stopListening();
         return;
       }
-      const speech = new window.SpeechSynthesisUtterance(`Good morning. ${run}. ${brief} ${gateNote}`);
+      const speech = new window.SpeechSynthesisUtterance(narration());
       speech.lang = 'en';
       speech.rate = 0.94;
       utterance = speech;
@@ -207,6 +229,13 @@
     ledger.set(row, { item, details, summary });
   });
   applyFilter('all');
+  window.mountQueue({rows, open(row) {
+    applyFilter('all');
+    const entry = ledger.get(row);
+    entry.details.open = true;
+    entry.summary.focus();
+    entry.summary.scrollIntoView({block:'start'});
+  }});
 
   const ordered = [...rows].filter((row) => Number.isFinite(stamp(row.time))).sort(byTime);
   const first = stamp(ordered[0]?.time);

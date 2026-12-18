@@ -25,3 +25,16 @@ Run `npm run crash`. A child actually receives SIGKILL between the Tirion propos
 This is a sample billing-policy project. Add a serializable rule, mutant, parameter ranges and independently expected baseline vectors in `src/lab.mjs`. No generated JavaScript executes. Omega Scout reads measured baseline results. When a mutation survives, the proposal tool invokes headless Tirion for a declarative regression test. Three trials must agree on the original and reject the mutation. Omega Editor writes the brief. An independent SonarQube Cloud API check reports PASS, FAIL or UNKNOWN. The dashboard and export use measured outcomes even if a model claims success.
 
 The evaluation includes incorrect expectations, invalid arguments, a lying agent, stale analyses, network failures, duplicate suppression, baseline kills and the real process interruption. See `test/` and the [Omega recovery recipe](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow).
+
+## Show Daybreak to teammates
+
+Run `npm run demo`, then `npm run share`. Send just `runs/rehearsal/Daybreak.html`. It is an offline HTML file with a labeled scripted example. Your teammates can open it in Chrome without Node, a login or credentials. For a live edition, use `npm run share -- runs/night` after the audit. Inspect all real run data before sharing. The export includes model notes.
+
+1. Open the morning report. Explain that a deliberately modified billing rule allows access on day 14. The new test catches the change.
+2. Personalize the audio with a first name, then press Listen to brief. Playback depends on browser speech support.
+3. Open Review proposed tests. Compare the expected result with the original and simulated outputs. Mark the test reviewed, undo it, then open its evidence. These are local review marks. They never approve or merge code.
+4. Show the timeline and a held export. Finish with `npm run crash` in a terminal. The child receives a real SIGKILL in a separate deterministic exercise.
+
+## Submit to Night Shift
+
+Register every team member (1–4) and submit through the [WeMakeDevs event page](https://www.wemakedevs.org/hackathons/nightshift) before December 23, 2026 at 11:59 PM IST. Include the public repository, audited six-hour run log under runs/, passing SonarQube Cloud link for main, demo video (three minutes maximum), and feedback form. Show Tirion writing code, Omega working overnight, a kill and resume, the gate, and the morning report in the same video. Never claim the rehearsal as proof. Hosting is optional.

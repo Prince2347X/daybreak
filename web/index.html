@@ -48,12 +48,14 @@
         <span id="eb-state">—</span>
         <span id="eb-updated"></span>
       </p>
-      <h1 id="h1"><span class="h1__l">Good</span> <span class="h1__l">morning<span class="dot">.</span></span></h1>
+      <p id="hold"></p><h1 id="h1"><span class="h1__l">Good</span> <span class="h1__l">morning<span class="dot">.</span></span></h1>
 
       <div class="lede" id="lede" aria-live="polite"></div>
 
+      <a href="#queue" class="toqueue" id="next">Review tests</a>
+      <details class="transcript"><summary>Personalize the audio brief</summary><label>First name <input id="reader" maxlength="32" autocomplete="off" placeholder="Optional"></label><p id="script"></p></details>
       <dl class="figures" id="figures">
-        <div class="fig fig--protected"><dt>Newly protected</dt><dd id="fig-protected">0</dd><dd class="fig__sub">verified test proposed</dd></div>
+        <div class="fig fig--protected"><dt>Proposed tests</dt><dd id="fig-protected">0</dd><dd class="fig__sub">verified against both rules</dd></div>
         <div class="fig fig--caught"><dt>Already covered</dt><dd id="fig-caught">0</dd><dd class="fig__sub">caught by baseline</dd></div>
         <div class="fig fig--open"><dt>Unresolved</dt><dd id="fig-open">0</dd><dd class="fig__sub" id="fig-open-sub">unproven or failed</dd></div>
         <div class="fig fig--gate"><dt>Gate</dt><dd id="fig-gate">—</dd><dd class="fig__sub" id="fig-gate-sub">decision</dd></div>
@@ -73,6 +75,7 @@
     </figure>
   </section>
 
+  <section class="sec" id="queue"></section>
   <section class="sec" id="timeline" aria-labelledby="tl-h">
     <header class="sec__head">
       <span class="sec__no" aria-hidden="true">01</span>
@@ -119,6 +122,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="queue.js"></script>
 <script src="report.js"></script>
 </body>
 </html>
