@@ -31,8 +31,11 @@ export function baseUrl(raw) {
   const url = new URL(raw || 'https://api.openai.com/v1')
   if (url.username || url.password || url.search || url.hash) throw new Error('Use a clean API base URL')
   if (url.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('HTTPS required')
-  const path = url.pathname.replace(/\/+$/, '')
-  url.pathname = /\/v1$/.test(path) ? path : `${path}/v1`
+  const pathname = url.pathname
+  let end = pathname.length
+  while (end > 0 && pathname[end - 1] === '/') end--
+  const path = pathname.slice(0, end)
+  url.pathname = path.endsWith('/v1') ? path : `${path}/v1`
   return url.href
 }
 
@@ -179,7 +182,12 @@ export function makeModel(options = {}) {
 const ANSWER_FIELDS = ['final_text', 'result', 'output', 'text', 'message', 'content', 'answer', 'response', 'final']
 
 function jsonFromText(text) {
-  const body = text.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')
+  let body = text.trim()
+  if (body.length >= 6 && body.startsWith('```') && body.endsWith('```')) {
+    body = body.slice(3, -3)
+    if (body.slice(0, 4).toLowerCase() === 'json') body = body.slice(4)
+    body = body.trim()
+  }
   try { return JSON.parse(body) } catch { return undefined }
 }
 
@@ -198,7 +206,7 @@ function findAnswer(value, depth = 0) {
 
 /** Strictly validates {args:number[], expected:number|boolean}; throws on anything else. */
 export function validateAnswer(answer) {
-  const keys = Object.keys(answer ?? {}).sort().join()
+  const keys = Object.keys(answer ?? {}).sort((a, b) => a.localeCompare(b)).join()
   if (keys !== 'args,expected') throw new Error('Tirion answer must have exactly args and expected')
   const { args, expected } = answer
   if (!Array.isArray(args) || args.length < 1 || args.length > 16 || !args.every(Number.isFinite)) {
@@ -326,7 +334,7 @@ async function latestAnalysis(cfg) {
 }
 
 async function qualityGate(cfg, analysisId) {
-  const data = await sonarJson(cfg, '/api/qualitygates/project_status', { projectKey: cfg.key, analysisId })
+  const data = await sonarJson(cfg, '/api/qualitygates/project_status', { analysisId })
   return data?.projectStatus?.status
 }
 

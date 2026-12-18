@@ -29,7 +29,7 @@ process.on('exit',()=>unlinkSync(lock))
 const queue = mode === 'live' ? items.slice(0,3) : items
 const interval = mode === 'night' ? Math.ceil(370*60000/(queue.length-1)) : 0
 const signature = digest({queue,mode,interval})
-const revision = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
+const revision = execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8',env:{PATH:'/usr/bin:/bin'}}).trim()
 const {state,record,publish} = edition(root,{mode:offline?'rehearsal':'live',revision,signature,total:queue.length})
 console.log(join(root,'report/index.html'))
 if (state.finished) {

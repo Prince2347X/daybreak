@@ -1,6 +1,7 @@
+import {runFolder} from './run-folder.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
-const root=process.argv[2] || 'runs/rehearsal'
+const root=runFolder(process.argv[2] ?? 'runs/rehearsal')
 const read=name=>readFileSync(join('web',name),'utf8')
 const state=JSON.parse(readFileSync(join(root,'shift.json'),'utf8'))
 const {rows,total,mode,started,updated,finished,events}=state

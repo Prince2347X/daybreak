@@ -17,6 +17,8 @@ const request = (extra = {}) => ({ agent: {}, messages: [{ role: 'system', conte
 test('baseUrl appends /v1 once and rejects unsafe URLs', () => {
   assert.equal(baseUrl('https://x.test'), 'https://x.test/v1')
   assert.equal(baseUrl('https://x.test/v1/'), 'https://x.test/v1')
+  assert.equal(baseUrl('https://x.test/api//v1///'), 'https://x.test/api//v1')
+  assert.equal(baseUrl('https://x.test////'), 'https://x.test/v1')
   assert.equal(baseUrl('https://x.test/api'), 'https://x.test/api/v1')
   assert.equal(baseUrl(undefined), 'https://api.openai.com/v1')
   assert.equal(baseUrl('http://localhost:8080'), 'http://localhost:8080/v1')
@@ -208,6 +210,12 @@ test('parseAnswer accepts wrappers and fenced JSON', () => {
   assert.deepEqual(parseAnswer(JSON.stringify(direct)), direct)
   assert.deepEqual(parseAnswer(JSON.stringify({ result: direct })), direct)
   assert.deepEqual(parseAnswer(JSON.stringify({ result: { text: '```json\n{"args":[0],"expected":false}\n```' } })), { args: [0], expected: false })
+  const body = JSON.stringify(direct)
+  const fence = '```'
+  for (const label of ['', 'JSON']) {
+    assert.deepEqual(parseAnswer(JSON.stringify(`  ${fence}${label}\n${body}\n${fence}  `)), direct)
+  }
+  assert.throws(() => parseAnswer(JSON.stringify('```json\n' + body)), /no \{args, expected\}/)
 })
 
 test('validateAnswer is strict', () => {
@@ -254,7 +262,7 @@ test('gate passes for the exact clean HEAD with a passing quality gate', async (
   const result = await gate({ env: gateEnv(), fetch, git: gitOf() })
   assert.deepEqual(result, { status: 'PASS', reason: result.reason, revision: SHA, url: 'https://sonarcloud.io/project/overview?id=org_proj' })
   assert.equal(seen[0].u.searchParams.get('project'), 'org_proj')
-  assert.equal(seen[1].u.searchParams.get('projectKey'), 'org_proj')
+  assert.equal(seen[1].u.searchParams.has('projectKey'), false)
   assert.equal(seen[1].u.searchParams.get('analysisId'), 'AX1')
   assert.equal(seen[0].init.headers.authorization, undefined)
 })

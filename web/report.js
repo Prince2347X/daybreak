@@ -25,7 +25,7 @@
   const counts = Object.fromEntries([...outcomes.keys()].map((key) => [key, rows.filter((row) => row.status === key).length]));
   const date = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const time = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
-  const stamp = (value) => typeof value === 'string' ? Date.parse(value) : NaN;
+  const stamp = (value) => typeof value === 'string' ? Date.parse(value) : Number.NaN;
   const clock = (value) => Number.isFinite(value) ? time.format(value) : '—';
   const startStamp = stamp(shift.started);
   const updateStamp = stamp(shift.updated);

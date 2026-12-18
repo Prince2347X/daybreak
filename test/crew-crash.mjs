@@ -3,7 +3,7 @@ import { runCase } from '../src/crew.mjs'
 import { items } from '../src/lab.mjs'
 
 await runCase({
-  dir: process.argv[2],
+  dir: process.cwd(),
   item: items.find(item => item.id === 'trial-expiry'),
   model: scriptedModel({ id: 'daybreak-test', turns: ['Try day 14.'] }),
   writeTest: async () => ({ args: [14], expected: false }),
