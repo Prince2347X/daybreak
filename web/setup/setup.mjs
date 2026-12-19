@@ -1,6 +1,7 @@
 import {buildWorkflow,project} from './workflow.mjs'
 import {revision} from './version.mjs'
 const $ = id=>document.getElementById(id)
+$('form').querySelector('button').disabled=false
 let blob
 let base
 function editor(){

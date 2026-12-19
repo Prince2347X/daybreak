@@ -1,7 +1,7 @@
 // Run only in a disposable checkout of a trusted npm project. Its tests execute locally.
 import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { isAbsolute, join, relative, resolve } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
 
 const git = (cwd, ...args) => execFileSync('/usr/bin/git', args, {
@@ -70,9 +70,10 @@ function checkClean(cwd) {
 // npm starts a shell for the project's own test script. Stop its whole process group on timeout.
 export function runTests(cwd, timeoutMs = 60_000) {
   return new Promise(resolveResult => {
-    const child = spawn('npm', ['test'], {
+    const bin = dirname(process.execPath)
+    const child = spawn(join(bin,'npm'), ['test'], {
       cwd, detached: true, stdio: 'ignore', shell: false,
-      env: { ...process.env, CI: 'true' }
+      env: { ...process.env, PATH: bin + ':/usr/bin:/bin', CI: 'true' }
     })
     const timer = setTimeout(() => {
       if (child.pid) {

@@ -20,7 +20,7 @@
 </div>
 <label class="toggle"><input type="checkbox" id="daily"> Also run daily at 01:17 UTC</label>
 <p id="error" role="alert"></p>
-<button type="submit">Prepare workflow</button>
+<button type="submit" disabled>Prepare workflow</button>
 <p class="hint">Generated in this browser. Daybreak never asks for your token. You review and commit the workflow on GitHub.</p>
 </form>
 </section>
@@ -33,7 +33,7 @@
 <p>Private repos work if you can add workflows. Sonar checks require a publicly readable project on sonarcloud.io.</p>
 </div>
 <section id="ready" hidden tabindex="-1">
-<h2 id="name"></h2>
+<h2 id="name">Your workflow</h2>
 <p id="plan"></p>
 <ol>
 <li><strong>Review the file.</strong> Open it on GitHub and commit it to your default branch. Use a unique filename if you already have a Daybreak workflow.</li>
