@@ -16,8 +16,9 @@
     ['error', ['Error', 'Inspect failure', '!']],
   ]);
   const shift = window.SHIFT || {};
-  const mode = shift.mode === 'live' ? 'live' : shift.mode === 'rehearsal' ? 'rehearsal' : 'unknown';
-  const run = { live: 'Live run', rehearsal: 'Rehearsal', unknown: 'No run data' }[mode];
+  const repository = shift.mode === 'repository';
+  const mode = repository ? 'repository' : shift.mode === 'live' ? 'live' : shift.mode === 'rehearsal' ? 'rehearsal' : 'unknown';
+  const run = { repository: 'Repository check', live: 'Live run', rehearsal: 'Rehearsal', unknown: 'No run data' }[mode];
   const rows = (Array.isArray(shift.rows) ? shift.rows : []).filter((row) => row && outcomes.has(row.status));
   const events = (Array.isArray(shift.events) ? shift.events : []).filter(Boolean);
   const total = Math.max(rows.length, Number.isSafeInteger(shift.total) ? shift.total : 0);
@@ -28,7 +29,7 @@
   const stamp = (value) => typeof value === 'string' ? Date.parse(value) : Number.NaN;
   const clock = (value) => Number.isFinite(value) ? time.format(value) : '—';
   const startStamp = stamp(shift.started);
-  const updateStamp = stamp(shift.updated);
+  const updateStamp = stamp(events.findLast(e => e.label === 'Shift closed')?.time ?? shift.updated);
   const byTime = (a, b) => (stamp(a.time) || 0) - (stamp(b.time) || 0);
   const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
   function gateURL(value) {
@@ -70,66 +71,63 @@
     : lead ? 'Review the proposed tests.' : remaining ? 'More results are due.' : 'No tests need review.';
   const block = gate === 'FAIL' ? 'Export held. Sonar failed.' : gate === 'Pending' ? 'Export held. Sonar unconfirmed.'
     : mode === 'rehearsal' ? 'Rehearsal only.' : 'Sonar passed. Export requires a fresh check.';
-  put('hold', block);
+  const exportStatus = shift.exported ? 'Review export ready. Sonar passed at export.' : block;
+  put('hold', exportStatus);
   if (lead) put('h1', isTrial ? 'The day 14 test we missed' : 'A gap in the tests');
   put('next', unresolved ? 'Inspect unresolved cases' : lead ? 'Review proposed tests' : 'View the ledger');
   if (!unresolved && !lead) $('next').href = '#ledger';
-  const brief = story + ' ' + rows.length + ' of ' + total + ' cases reported. ' + priority;
+  if (repository) {
+    document.querySelector('.mast__meta').textContent = shift.repository;
+    put('h1', counts.review ? plural(counts.review,'change') + ' survived' : 'Boundary checks');
+    put('hold', 'Revision ' + shift.revision.slice(0,8));
+    document.querySelector('.fig--protected dt').textContent = 'Comparisons';
+    document.querySelector('.fig--protected .fig__sub').textContent = 'checked with npm test';
+    document.querySelector('.fig--caught dt').textContent = 'Detected';
+    document.querySelector('.foot p').textContent = 'Repository check · Tests ran in a disposable checkout. No changes were pushed.';
+  }
+  const repositoryBrief = shift.repository + '. The original test run passed. With simulated changes, ' + counts.review + ' still passed, ' + counts.caught + ' failed and ' + counts.error + ' were inconclusive.';
+  const brief = repository ? repositoryBrief : story + ' ' + rows.length + ' of ' + total + ' cases reported. ' + priority;
   function narration() {
     const reader = $('reader').value.trim();
     const text = 'Good morning' + (reader ? ', ' + reader : '') + '. ' + run + '. ' + brief +
-      ' ' + counts.protected + ' proposed tests. ' + counts.caught + ' already covered. ' +
-      counts.error + ' failed. ' + counts.review + ' unproven. ' + block + ' Nothing was merged.';
+      (repository ? ' Inspect the results before changing tests.' : ' ' + counts.protected + ' proposed tests. ' + counts.caught + ' already covered. ' +
+      counts.error + ' failed. ' + counts.review + ' unproven. ' + exportStatus + ' Nothing was merged.');
     put('script', text);
     return text;
   }
-  $('reader').addEventListener('input', narration);
-  narration();
   put('eb-date', Number.isFinite(startStamp) ? date.format(startStamp) : 'Morning handover');
   put('eb-mode', run);
   $('eb-mode').dataset.mode = mode;
   put('eb-state', mode === 'unknown' ? '' : shift.finished ? 'Run complete' : 'Partial snapshot');
   put('eb-updated', Number.isFinite(updateStamp) ? `Updated ${clock(updateStamp)} UTC` : '');
   put('lede', brief);
-  put('fig-protected', counts.protected);
+  put('fig-protected', repository ? rows.length : counts.protected);
   put('fig-caught', counts.caught);
   put('fig-open', unresolved);
   put('fig-open-sub', `${counts.review} unproven · ${counts.error} failed`);
-  put('fig-gate', gate);
-  put('fig-gate-sub', 'Sonar quality gate');
+  put('fig-gate', shift.exported ? 'PASS' : gate);
+  put('fig-gate-sub', shift.exported ? 'Sonar at export' : 'Sonar quality gate');
   $('decision').dataset.gate = gate;
   put('dec-word', gate);
   put('dec-line', `${gateNote}${gateRow?.gate?.reason ? ` ${gateRow.gate.reason}` : ''}`);
-  setGateLink($('dec-link'), gateRow?.gate);
+  if (shift.exported) {
+    $('decision').dataset.gate = 'PASS';
+    put('dec-word', 'Passed at export');
+    put('dec-line', `Sonar passed for the exported revision. During the run, ${gated.length} of ${rows.length} cases recorded a pass. ${counts.error} failed to complete. No changes were merged.`);
+    put('eb-mode', 'Live run snapshot');
+  }
+  if (repository) {
+    const status = rows[0]?.gate;
+    const decision = status?.status === 'UNKNOWN' ? 'Unknown' : gate;
+    put('fig-gate', decision);
+    put('dec-word', decision);
+    put('dec-line', status?.reason);
+    put('fig-open-sub', counts.review+' survived · '+counts.error+' errors');
+  }
+  setGateLink($('dec-link'), gateRow?.gate?.url ? gateRow.gate : gated[0]?.gate);
   put('plate-note', 'Daybreak / 01');
 
-  let utterance;
-  const listen = $('listen');
-  function stopListening() {
-    utterance = null;
-    listen.setAttribute('aria-pressed', 'false');
-    put('listen-label', 'Listen to brief');
-  }
-  if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
-    listen.disabled = true;
-    put('listen-label', 'Audio unavailable');
-  } else {
-    listen.addEventListener('click', () => {
-      if (utterance) {
-        window.speechSynthesis.cancel();
-        stopListening();
-        return;
-      }
-      const speech = new window.SpeechSynthesisUtterance(narration());
-      speech.lang = 'en';
-      speech.rate = 0.94;
-      utterance = speech;
-      speech.onend = speech.onerror = () => { if (utterance === speech) stopListening(); };
-      listen.setAttribute('aria-pressed', 'true');
-      put('listen-label', 'Stop listening');
-      try { window.speechSynthesis.speak(speech); } catch { stopListening(); }
-    });
-  }
+  window.mountVoice({shift, fallback:narration});
   $('print').addEventListener('click', () => window.print());
 
   const ledger = new Map();
@@ -184,7 +182,7 @@
     body.append(detail('Before / after', row.change || 'No change description supplied.', 'detail--change'));
     body.append(detail('Actual proof', row.proof || 'No proof supplied.', 'detail--proof'));
     const notes = [row.brief, row.advice].filter(Boolean).join('\n\n');
-    body.append(detail('Verification', comparisons[row.status]), detail('Agent notes', notes || 'No notes supplied.'));
+    body.append(detail('Verification', repository ? row.brief : comparisons[row.status]), detail('Agent notes', notes || 'No notes supplied.'));
     const rowGate = ['PASS', 'FAIL'].includes(row.gate?.status) ? row.gate.status : 'UNKNOWN';
     const gateDetail = detail('Sonar gate', `${rowGate}${row.gate?.reason ? ` — ${row.gate.reason}` : ''}`);
     const link = node('a', 'link', 'Open gate in Sonar ↗');
@@ -229,13 +227,15 @@
     ledger.set(row, { item, details, summary });
   });
   applyFilter('all');
-  window.mountQueue({rows, open(row) {
+  function openEvidence(row) {
     applyFilter('all');
     const entry = ledger.get(row);
     entry.details.open = true;
     entry.summary.focus();
     entry.summary.scrollIntoView({block:'start'});
-  }});
+  }
+  window.mountQueue({rows, open:openEvidence});
+  window.mountAlerts({shift, rows, events, run, openEvidence});
 
   const ordered = [...rows].filter((row) => Number.isFinite(stamp(row.time))).sort(byTime);
   const first = stamp(ordered[0]?.time);

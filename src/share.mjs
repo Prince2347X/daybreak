@@ -1,14 +1,21 @@
 import {runFolder} from './run-folder.mjs'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {existsSync,readFileSync,statSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 const root=runFolder(process.argv[2] ?? 'runs/rehearsal')
-const read=name=>readFileSync(join('web',name),'utf8')
+import {standalone} from './standalone.mjs'
 const state=JSON.parse(readFileSync(join(root,'shift.json'),'utf8'))
 const {rows,total,mode,started,updated,finished,events}=state
-const data=JSON.stringify({rows,total,mode,started,updated,finished,events:events.map(({time,label})=>({time,label}))}).replaceAll('<','\\u003c')
-let html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
-for(const name of ['data','queue','report']){
-  const script=name==='data'?'window.SHIFT='+data+';':read(name+'.js')
-  html=html.replace('<script src="'+name+'.js"></script>',()=>'<script>'+script+'</script>')
+const reviewPath=join(root,'review.json')
+let exported
+if (finished && mode==='live' && existsSync(reviewPath)) {
+  const {check,tests}=JSON.parse(readFileSync(reviewPath,'utf8'))
+  const time=statSync(reviewPath).mtime
+  if (check?.status==='PASS' && check.revision===state.revision && time>=new Date(started) && Array.isArray(tests)) {
+    exported={time:time.toISOString(),count:tests.length}
+  }
 }
+const voicePath=join(root,'voice.json')
+const recording=existsSync(voicePath)?JSON.parse(readFileSync(voicePath,'utf8')):null
+const voice=recording?.started===started ? recording : undefined
+const html=standalone({rows,total,mode,started,updated,finished,exported,voice,events:events.map(({time,label})=>({time,label}))})
 writeFileSync(join(root,'Daybreak.html'),html)

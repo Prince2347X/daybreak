@@ -27,6 +27,11 @@
     </a>
     <p class="mast__meta">Mutation crew handover <span aria-hidden="true">/</span> SaaS billing</p>
     <div class="mast__tools">
+      <a id="setup-link" class="btn" href="https://daybreak-nightshift.pages.dev/setup/">Set up your repo</a>
+      <button type="button" class="btn" id="bell" aria-haspopup="dialog" aria-controls="alerts" title="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4zM9 20q3 4 6 0M12 1v2"/></svg>
+        <span id="bell-label">Notifications</span><span id="badge"></span>
+      </button>
       <button type="button" class="btn btn--listen" id="listen" aria-pressed="false">
         <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3 8h3l5-4v12l-5-4H3z" fill="currentColor"/><path d="M14 7.2a4 4 0 0 1 0 5.6M16.2 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span id="listen-label">Listen to brief</span>
@@ -39,6 +44,18 @@
   </div>
 </header>
 
+<dialog id="alerts" aria-labelledby="alerts-heading">
+  <header><h2 id="alerts-heading">Notifications</h2><button id="dismiss" aria-label="Close notifications" autofocus>×</button></header>
+  <p id="alerts-meta"></p>
+  <nav aria-label="Notification filters">
+    <button id="all-alerts" aria-pressed="true">All</button>
+    <button id="unread-alerts" aria-pressed="false">Unread</button>
+    <button id="read-all">Mark all read</button>
+  </nav>
+  <ol id="alert-list"></ol>
+  <p id="alert-empty" role="status" hidden></p>
+  <p id="storage-note" hidden>Read marks last until this page closes.</p>
+</dialog>
 <main id="top">
   <section class="hero" aria-labelledby="h1">
     <div class="hero__text">
@@ -53,7 +70,7 @@
       <div class="lede" id="lede" aria-live="polite"></div>
 
       <a href="#queue" class="toqueue" id="next">Review tests</a>
-      <details class="transcript"><summary>Personalize the audio brief</summary><label>First name <input id="reader" maxlength="32" autocomplete="off" placeholder="Optional"></label><p id="script"></p></details>
+      <details class="transcript"><summary>Personalize the audio brief</summary><p>Entering a name switches to your device voice.</p><label>First name <input id="reader" maxlength="32" autocomplete="off" placeholder="Optional"></label><p id="script"></p></details>
       <dl class="figures" id="figures">
         <div class="fig fig--protected"><dt>Proposed tests</dt><dd id="fig-protected">0</dd><dd class="fig__sub">verified against both rules</dd></div>
         <div class="fig fig--caught"><dt>Already covered</dt><dd id="fig-caught">0</dd><dd class="fig__sub">caught by baseline</dd></div>
@@ -123,6 +140,8 @@
 
 <script src="data.js"></script>
 <script src="queue.js"></script>
+<script src="alerts.js"></script>
+<script src="voice.js"></script>
 <script src="report.js"></script>
 </body>
 </html>

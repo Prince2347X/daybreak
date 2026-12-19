@@ -1,0 +1,12 @@
+:root{background:linear-gradient(155deg,#fbf6e9,#f5efdf);color:#182f29;font:16px/1.55 'Helvetica Neue',sans-serif;min-height:100%}
+*{box-sizing:border-box}body{margin:auto;width:min(1180px,91%)}header,footer{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid #d7cebc}footer{justify-content:start;border-top:1px solid #d7cebc;font-size:.9rem;flex-wrap:wrap}
+a{color:#1f5145;text-underline-offset:4px;font-weight:600}.brand{font:600 2rem Georgia,serif;text-decoration:none;letter-spacing:-.075em}span,#error{color:#ae370f}
+main{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:4vw auto 5vw}
+section,aside{min-width:0}h1,h2{font:400 clamp(3rem,5.8vw,5.4rem)/.99 Georgia,serif;letter-spacing:-.067em;margin:0 0 1rem}h2{font-size:2.4rem;overflow-wrap:anywhere}
+.lead{font:1.3rem/1.43 Georgia,serif;max-width:42ch}label{display:block;margin:1.15rem 0 .4rem;font-weight:600}small{font-weight:400;color:#565043;margin-left:.3rem}input{display:block;font:inherit;width:100%;padding:.69rem;border:1px solid #a79e8a;background:#fffcf3;color:inherit;min-width:0;border-radius:2px}
+.pair{display:grid;grid-template-columns:1.55fr 1fr;gap:1rem}.pair div{min-width:0}.toggle{display:flex;gap:.6rem;align-items:center;font-weight:400}input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:#18483c}
+button,.button{display:inline-block;background:#1d483e;color:white;text-decoration:none;padding:.75rem 1.15rem;border:0;font:600 1rem/1.5 'Helvetica Neue',sans-serif;cursor:pointer;margin:0 1rem .5rem 0}button:hover,.button:hover{background:#90320e}#form button{width:100%;margin:0}
+.hint{font-size:.9rem;color:#585144}.sunrise{aspect-ratio:1.64;background:url('/setup/hills.jpg') center/cover;margin-bottom:2rem}
+aside p,li{max-width:54ch}li{margin-bottom:1rem}ol{padding-left:1.2rem}details{margin:1rem 0}summary{cursor:pointer}pre{overflow:auto;max-height:19rem;padding:1rem;background:#15362f;color:#fcf8e8;font-size:.85rem}code{overflow-wrap:anywhere}#ready{padding:1.8rem;background:#fffaf0;border-top:3px solid #ae370f;outline:none}
+@media(prefers-reduced-motion:no-preference){#ready{animation:reveal .28s ease-out}@keyframes reveal{from{transform:translateY(.6rem);opacity:0}}}
+@media(max-width:780px){main{display:block;margin-block:2rem}aside{margin-top:2rem}header a{font-size:.86rem}.brand{font-size:1.6rem}.pair{grid-template-columns:1.15fr 1fr;gap:.6rem}#ready{padding:1rem}.sunrise{aspect-ratio:2.3}}

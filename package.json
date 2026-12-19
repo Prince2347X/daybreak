@@ -10,7 +10,8 @@
     "audit": "node src/audit.mjs",
     "review": "node --env-file=.env src/export.mjs",
     "crash": "node --test --test-name-pattern=\"process interruption\" test/crew.test.mjs",
-    "share": "node src/share.mjs"
+    "share": "node src/share.mjs",
+    "voice": "node --env-file-if-exists=.env src/voice.mjs"
   },
   "keywords": [],
   "author": "",
@@ -19,7 +20,8 @@
   "dependencies": {
     "@future-agi/omega-core": "^1.5.0",
     "@future-agi/omega-memory": "^1.5.0",
-    "@future-agi/omega-sdk": "^1.5.0"
+    "@future-agi/omega-sdk": "^1.5.0",
+    "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=24"

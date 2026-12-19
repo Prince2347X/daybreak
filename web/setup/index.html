@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your repository · Daybreak</title>
+<link rel="stylesheet" href="/setup/setup.css">
+<header><a href="/" class="brand">Daybreak<span>.</span></a><a href="/">Explore the example report</a></header>
+<main>
+<section>
+<h1>What slips past<br>your tests<span>?</span></h1>
+<p class="lead">Run Daybreak in your own GitHub repository. Each run changes one comparison at a time and checks whether your tests notice.</p>
+<form id="form">
+<label for="repo">GitHub repository</label>
+<input id="repo" placeholder="https://github.com/owner/repository" required autocomplete="off" spellcheck="false">
+<label for="sonar">SonarQube Cloud link <small>Optional</small></label>
+<input id="sonar" placeholder="https://sonarcloud.io/project/overview?id=…" autocomplete="off" spellcheck="false">
+<div class="pair">
+<div><label for="source">Source folder</label><input id="source" placeholder="Entire repository" spellcheck="false"></div>
+<div><label for="limit">Cases per run</label><input type="number" id="limit" value="5" min="1" max="20" required></div>
+</div>
+<label class="toggle"><input type="checkbox" id="daily"> Also run daily at 01:17 UTC</label>
+<p id="error" role="alert"></p>
+<button type="submit">Prepare workflow</button>
+<p class="hint">Generated in this browser. Daybreak never asks for your token. You review and commit the workflow on GitHub.</p>
+</form>
+</section>
+<aside>
+<div id="info">
+<div class="sunrise" role="img" aria-label="Sun rising over pine-covered hills"></div>
+<h2>Before you start</h2>
+<p>Choose a trusted JavaScript or TypeScript project with a root <code>package-lock.json</code> and a working <code>npm test</code> command on Node 24. Install scripts are disabled.</p>
+<p>The workflow runs on GitHub Actions using your runner minutes. It needs no AI key. It tests comparison operators and reports gaps. The example’s AI-generated test proposals belong to the separate billing lab.</p>
+<p>Private repos work if you can add workflows. Sonar checks require a publicly readable project on sonarcloud.io.</p>
+</div>
+<section id="ready" hidden tabindex="-1">
+<h2 id="name"></h2>
+<p id="plan"></p>
+<ol>
+<li><strong>Review the file.</strong> Open it on GitHub and commit it to your default branch. Use a unique filename if you already have a Daybreak workflow.</li>
+<li><strong>Start the first run.</strong> Under Actions, select Daybreak and choose Run workflow on a trusted branch.</li>
+<li><strong>Read the results.</strong> Download the Daybreak artifact from the completed run. Unzip it and open <code>Daybreak.html</code>.</li>
+</ol>
+<a class="button" id="create" target="_blank" rel="noopener noreferrer">Review on GitHub</a>
+<a id="actions" target="_blank" rel="noopener noreferrer">Open Actions</a>
+<details><summary>Preview daybreak.yml</summary><pre id="yaml"></pre></details>
+<button id="copy">Copy YAML</button> <a id="download" download="daybreak.yml">Download file</a>
+<p class="hint">If your branch isn't called main, change the branch below before opening the editor. You can also add the downloaded file under <code>.github/workflows/</code>.</p>
+<label for="branch">Default branch</label><input id="branch" value="main" maxlength="140" spellcheck="false">
+</section>
+</aside>
+</main>
+<footer>Daybreak · TeamX &nbsp; / &nbsp; <a href="https://github.com/Prince2347X/daybreak">Source and setup guide</a></footer>
+<script type="module" src="/setup/setup.mjs"></script>
+</html>

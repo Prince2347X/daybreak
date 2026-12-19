@@ -45,6 +45,10 @@
       panel.append(element('p', row.brief || 'Error details are unavailable.'));
     }
 
+    if (window.SHIFT?.mode === 'repository') {
+      panel.append(element('p',row.proof),element('p',row.advice));
+      return;
+    }
     const trials = Array.isArray(details.proof?.trials) ? details.proof.trials : [];
     panel.append(element('p', trials.length + (trials.length === 1 ? ' trial' : ' trials')));
     const first = trials[0];
