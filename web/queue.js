@@ -69,7 +69,25 @@
     panel.append(table);
   }
 
-  window.mountQueue = function mountQueue({ rows, open } = {}) {
+  function tryBoundary(panel) {
+    const demo = element('fieldset', undefined, 'boundary');
+    const result = element('p');
+    result.setAttribute('role', 'status');
+    demo.append(element('legend', 'Try the trial rule'));
+    const controls = [13, 14, 15].map(day => button('Day ' + day, () => {
+      controls.forEach((control, index) => control.setAttribute('aria-pressed', String(index === day - 13)));
+      const original = day < 14;
+      const simulated = day <= 14;
+      result.textContent = original === simulated
+        ? 'Both rules ' + (original ? 'allow' : 'deny') + ' access. The change slips through.'
+        : 'Original denies access. Simulation allows it. This test catches the extra day.';
+    }));
+    demo.append(...controls, result);
+    panel.append(demo);
+    controls[1].click();
+  }
+
+  window.mountQueue = function mountQueue({ rows, open, followUp } = {}) {
     const queue = document.getElementById('queue');
     if (!queue) return;
 
@@ -140,7 +158,12 @@
       const title = element('h3', row.title ?? 'Untitled item');
       title.id = 'queue-evidence-heading';
       panel.replaceChildren(title, element('p', 'Status: ' + status(row)));
-      appendEvidence(panel, row);
+      if (row.status === 'error' && row.id === 'overage-alert' && followUp) {
+        panel.append(element('h4', 'Next step'), element('p', followUp(row)));
+      } else {
+        appendEvidence(panel, row);
+      }
+      if (row.id === 'trial-expiry' && row.change === '(elapsedDays < 14) → (elapsedDays <= 14)') tryBoundary(panel);
 
       const actions = element('div', undefined, 'queue-actions');
       const openEvidence = button('Open evidence', () => open(row));

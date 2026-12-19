@@ -181,6 +181,7 @@
     const body = node('div', 'row__body');
     body.append(detail('Before / after', row.change || 'No change description supplied.', 'detail--change'));
     body.append(detail('Actual proof', row.proof || 'No proof supplied.', 'detail--proof'));
+    if (row.status === 'error') body.append(detail('Next step', followUp(row)));
     const notes = [row.brief, row.advice].filter(Boolean).join('\n\n');
     body.append(detail('Verification', repository ? row.brief : comparisons[row.status]), detail('Agent notes', notes || 'No notes supplied.'));
     const rowGate = ['PASS', 'FAIL'].includes(row.gate?.status) ? row.gate.status : 'UNKNOWN';
@@ -234,8 +235,45 @@
     entry.summary.focus();
     entry.summary.scrollIntoView({block:'start'});
   }
-  window.mountQueue({rows, open:openEvidence});
-  window.mountAlerts({shift, rows, events, run, openEvidence});
+  function followUp(row) {
+    if (row.status !== 'error') return row.title || row.id;
+    if (!repository && row.id === 'overage-alert') {
+      const scout = events.some(e => e.label === 'overage-alert / workflow.step.started scout');
+      const finished = events.some(e => e.label === 'overage-alert / workflow.step.finished scout');
+      const reason = scout && !finished ? 'The scout started but never reported a result.' : 'The check was interrupted.';
+      return 'Overage alert. ' + reason + ' Inspect the run log, then retry at 10,000 and 10,001 events.';
+    }
+    return (row.title || row.id) + '. Inspect the run log before retrying.';
+  }
+  const firstIssue = rows.find(r => r.status === 'error') || rows.find(r => r.status === 'review');
+  if (firstIssue?.id === 'overage-alert' && !repository && counts.error === 1) {
+    put('next', 'Inspect the overage alert');
+    $('next').onclick = event => { event.preventDefault(); openEvidence(firstIssue); };
+    put('lede', story + ' One check was interrupted.');
+  }
+  const copy = $('copy-brief');
+  copy.onclick = async () => {
+    const summary = [
+      'Daybreak / ' + run + (Number.isFinite(startStamp) ? ' / ' + date.format(startStamp) : ''),
+      repository ? repositoryBrief : story,
+      repository ? '' : rows.length + ' of ' + total + ' reported. ' + counts.protected + ' proposed, ' + counts.caught + ' already covered, ' + unresolved + ' unresolved.',
+      firstIssue ? 'First up: ' + followUp(firstIssue) : '',
+      repository ? '' : exportStatus + ' Nothing was merged.'
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      put('copy-brief', 'Brief copied');
+      setTimeout(() => put('copy-brief', 'Copy team brief'), 2500);
+    } catch {
+      const field = $('brief-text');
+      field.value = summary;
+      field.hidden = false;
+      field.focus();
+      field.select();
+    }
+  };
+  window.mountQueue({rows, open:openEvidence, followUp});
+  window.mountAlerts({shift, rows, events, run, openEvidence, followUp});
 
   const ordered = [...rows].filter((row) => Number.isFinite(stamp(row.time))).sort(byTime);
   const first = stamp(ordered[0]?.time);

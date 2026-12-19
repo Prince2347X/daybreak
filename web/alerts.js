@@ -42,7 +42,8 @@
       }
     }
     if (shift.started) add('start', shift.started, 'Shift started', shift.total + ' cases scheduled.', 'timeline', 'View timeline');
-    return notices.sort((a,b) => Date.parse(b.time) - Date.parse(a.time));
+    const priority = item => item.row?.status === 'error' || item.id.startsWith('gate/failed') ? 0 : item.row ? 1 : 2;
+    return notices.sort((a,b) => priority(a) - priority(b) || Date.parse(b.time) - Date.parse(a.time));
   }
 
   window.mountAlerts = function mountAlerts(context) {
@@ -80,9 +81,10 @@
     function entry(item) {
       const line = document.createElement('li');
       line.className = read.has(item.id) ? 'seen' : 'fresh';
+      if (item.row) line.classList.add('attention');
       const link = document.createElement('button');
       link.className = 'alert-link';
-      for (const [tag,text] of [['strong',item.title],['time',item.time],['span',item.text],['b',item.action]]) {
+      for (const [tag,text] of [['strong',item.title],['time',item.time],['span',item.row ? context.followUp(item.row) : item.text],['b',item.action]]) {
         const part = document.createElement(tag);
         if (tag === 'time' && Number.isFinite(Date.parse(text))) {
           part.dateTime = text;
@@ -111,14 +113,14 @@
       $('badge').hidden = !count;
       $('badge').textContent = count;
       $('bell').setAttribute('aria-label', 'Notifications, ' + count + ' unread');
-      $('alerts-meta').textContent = run + ' · ' + count + ' unread · Local time';
+      $('alerts-meta').textContent = run + ' history · ' + count + ' unread · Local time';
       $('all-alerts').setAttribute('aria-pressed', String(!unreadOnly));
       $('unread-alerts').setAttribute('aria-pressed', String(unreadOnly));
       $('read-all').disabled = !count;
       const shown = items.filter(item => !unreadOnly || !read.has(item.id));
       list.replaceChildren(...shown.map(entry));
       $('alert-empty').hidden = shown.length !== 0;
-      $('alert-empty').textContent = unreadOnly ? 'All caught up.' : 'No shift activity yet.';
+      $('alert-empty').textContent = unreadOnly ? 'No unread notifications. Review items stay open.' : 'No shift activity yet.';
     }
     $('bell').onclick = () => dialog.showModal();
     $('dismiss').onclick = () => dialog.close();
