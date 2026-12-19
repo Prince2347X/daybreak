@@ -1,0 +1,5386 @@
+{
+  "rows": [
+    {
+      "id": "trial-expiry",
+      "title": "Trial access ends at 14 elapsed days",
+      "change": "(elapsedDays < 14) → (elapsedDays <= 14)",
+      "advice": "The mutant survived because both versions returned `true` at 1 day and `false` at 15 days. Neither baseline vector tests the cutoff itself.\n\nAdd `{\"args\":[14],\"expected\":false}`. At exactly 14 elapsed days, the original `< 14` returns `false`, while the mutant `<= 14` returns `true`. This in-domain test should kill the mutant, but that result hasn’t been verified by a run.",
+      "brief": "**Case brief:** Trial access must end at 14 elapsed days. The mutant survived the existing tests at days 1 and 15. At day 14, the original correctly denied access (`false`), while the mutant allowed it (`true`) in all three verification trials, confirming a kill.\n\n**Next action:** Add a regression test asserting that trial access is denied at exactly 14 elapsed days.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          14
+        ],
+        "expected": false
+      },
+      "status": "protected",
+      "proof": "Input [14] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                1
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                15
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            }
+          ]
+        }
+      },
+      "time": "2026-12-18T21:56:46.560Z"
+    },
+    {
+      "id": "seat-limit",
+      "title": "Team plan includes exactly 25 seats",
+      "change": "(requestedSeats <= 25) → (requestedSeats < 25)",
+      "advice": "The baseline confirms that the mutant was killed. At `requestedSeats = 25`, the original returns `true` as expected, while the mutant returns `false`. At `26`, both return `false`, so that case does not distinguish them. No additional boundary test is needed.",
+      "brief": "**Case brief:** The team plan allows exactly 25 seats. The existing 25-seat test kills the mutant: the original returns `true` as expected, while the mutant returns `false`. The 26-seat test returns `false` in both versions and does not distinguish them. No candidate was proposed, and no proof trials were needed.\n\n**Next action:** Keep the existing 25-seat test. No new regression test is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [25] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                25
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": false
+            },
+            {
+              "args": [
+                26
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-18T22:10:23.151Z"
+    },
+    {
+      "id": "minimum-charge",
+      "title": "Invoice meets the card minimum at 50 cents",
+      "change": "(subtotalCents >= 50) → (subtotalCents > 50)",
+      "advice": "The mutant survived because both implementations return `false` at 49 cents and `true` at 80 cents. Neither baseline test checks the exact minimum.\n\nAdd the in-domain boundary test `{\"args\":[50],\"expected\":true}`. At 50 cents, the original `>=` returns `true`, while the mutant `>` returns `false`. This test should catch the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at 49 and 80 cents. At the 50-cent minimum, the original returned `true` and the mutant returned `false` in all three trials, verifying the kill.\n\n**Next action:** Add a regression test asserting that a 50-cent invoice meets the card minimum.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          50
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [50] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                49
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                80
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-18T22:24:11.297Z"
+    },
+    {
+      "id": "overage-alert",
+      "title": "Notify only above the 10,000-event allowance",
+      "status": "error",
+      "brief": "Workflow interrupted. Inspect the local log before retrying.",
+      "candidate": null,
+      "gate": {
+        "status": "UNKNOWN",
+        "reason": "Incomplete case"
+      },
+      "time": "2026-12-18T22:37:43.307Z"
+    },
+    {
+      "id": "coupon-expiry",
+      "title": "Coupon is invalid starting on its expiration day",
+      "change": "(daysSinceIssue < 30) → (daysSinceIssue <= 30)",
+      "advice": "The mutant survived because both versions agree at day 0 (`true`) and day 31 (`false`). The baseline does not test the expiration day itself.\n\nAdd `{\"args\":[30],\"expected\":false}`. Day 30 is in domain, and the coupon should already be invalid. The original (`< 30`) evaluates to `false`, while the mutant (`<= 30`) evaluates to `true`. This test is expected to kill the mutant, but it has not been run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at days 0 and 31. The proposed test checks day 30, the expiration day, when the coupon must be invalid. In all three trials, the original returned `false` and the mutant returned `true`, verifying the kill.\n\n**Next action:** Add a regression test asserting that day 30 returns `false`. The independent quality gate was not assessed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          30
+        ],
+        "expected": false
+      },
+      "status": "protected",
+      "proof": "Input [30] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                31
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            }
+          ]
+        }
+      },
+      "time": "2026-12-18T22:51:36.349Z"
+    },
+    {
+      "id": "refund-window",
+      "title": "Self-serve refunds include day seven",
+      "change": "(elapsedDays <= 7) → (elapsedDays < 7)",
+      "advice": "The mutant survived because both versions match the baseline expectations: day 1 is eligible and day 8 is not.\n\nAdd `{\"args\":[7],\"expected\":true}`. Day 7 is in domain and distinguishes the rules: the original includes it (`7 <= 7`), while the mutant excludes it (`7 < 7`). This test is expected to kill the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** Self-serve refunds include day seven. The baseline tested days 1 and 8, but both the original and the mutant passed. The proposed day-seven test expects `true`; in all three verification trials, the original returned `true` and the mutant returned `false`, confirming a verified kill.\n\n**Next action:** Add the day-seven regression test with expected result `true`. The independent quality gate was not assessed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          7
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [7] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                1
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                8
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-18T23:05:18.428Z"
+    },
+    {
+      "id": "export-retention",
+      "title": "A report can be downloaded for less than 90 days",
+      "change": "(reportAgeDays < 90) → (reportAgeDays <= 90)",
+      "advice": "The baseline confirms the mutant was killed at `reportAgeDays = 90`: the original returns `false`, matching the expected result, while the mutant returns `true`. Both return `true` at 89 days. No additional boundary test is needed to distinguish them.",
+      "brief": "**Case brief:** Reports can be downloaded before day 90, but not on day 90. The baseline already kills the mutant: at day 90, the expected result and original are `false`, while the mutant returns `true`. No candidate was proposed, and no verification trials were needed.\n\n**Next action:** Keep the existing boundary test. No new regression test is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [90] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                89
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                90
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-18T23:18:54.966Z"
+    },
+    {
+      "id": "storage-upgrade",
+      "title": "Recommend an upgrade starting at 1,024 MiB",
+      "change": "(usedMiB >= 1024) → (usedMiB > 1024)",
+      "advice": "The mutant survived because both versions return `false` at `0` MiB and `true` at `1025` MiB. Neither baseline test checks the cutoff itself.\n\nAdd the in-domain test `{\"args\":[1024],\"expected\":true}`. At exactly `1024` MiB, the original (`>=`) should return `true` and the mutant (`>`) should return `false`. This test is expected to kill the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** The baseline did not distinguish the original from the mutant at 0 or 1,025 MiB. At exactly 1,024 MiB, the original returned `true` and the mutant returned `false` in all three trials, verifying a new kill at the inclusive threshold.\n\n**Next action:** Add a regression test asserting that an upgrade is recommended at 1,024 MiB.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          1024
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [1024] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                1025
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-18T23:32:43.363Z"
+    },
+    {
+      "id": "collection-grace",
+      "title": "Dunning starts at three days overdue",
+      "change": "(daysOverdue >= 3) → (daysOverdue > 3)",
+      "advice": "The baseline confirms the mutant was killed at `daysOverdue = 3`: the original returns `true` as expected, while the mutant returns `false`. At `2`, both return `false`. No additional boundary test is needed to distinguish this mutant.",
+      "brief": "**Case brief:** Dunning starts at three days overdue. The baseline already kills the mutant: at day 3, the original returns `true` as expected, while the mutant returns `false`. At day 2, both correctly return `false`.\n\n**Next action:** Keep the existing tests. No new regression test is needed because the baseline already kills the mutant.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [3] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                2
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                3
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-18T23:46:20.076Z"
+    },
+    {
+      "id": "invoice-lock",
+      "title": "Editing closes at 60 minutes after issuance",
+      "change": "(minutesSinceIssue < 60) → (minutesSinceIssue <= 60)",
+      "advice": "The mutant survived because both baseline inputs produce the expected result under both rules.\n\nAdd the in-domain boundary test `{\"args\":[60],\"expected\":false}`. At exactly 60 minutes, the original `< 60` rejects editing, while the mutant `<= 60` allows it. This test should kill the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** The baseline tested 0 and 120 minutes, but the mutant matched the original at both points. At the 60-minute cutoff, editing should be closed (`false`). In all three verification trials, the original returned `false` and the mutant returned `true`, confirming a kill.\n\n**Next action:** Add a regression test asserting that editing is closed at exactly 60 minutes. The independent quality gate was not assessed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          60
+        ],
+        "expected": false
+      },
+      "status": "protected",
+      "proof": "Input [60] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                120
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T00:00:07.896Z"
+    },
+    {
+      "id": "renewal-reminder",
+      "title": "Renewal reminders start five days before renewal",
+      "change": "(daysUntilRenewal <= 5) → (daysUntilRenewal < 5)",
+      "advice": "The mutant survived because both versions return `true` at 0 days and `false` at 14 days. Neither baseline test checks the cutoff.\n\nAdd `{\"args\":[5],\"expected\":true}`. At exactly 5 days, the original `<= 5` returns `true`, while the mutant `< 5` returns `false`. This test should kill the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at 0 and 14 days before renewal. At the five-day boundary, the original returned `true` as expected and the mutant returned `false` in all three trials, verifying the kill.\n\n**Next action:** Add a regression test asserting that renewal reminders are active five days before renewal (`args: [5]`, `expected: true`).",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          5
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [5] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                14
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T00:13:49.787Z"
+    },
+    {
+      "id": "api-burst",
+      "title": "Requests through the 120th in a minute are allowed",
+      "change": "(requestsInMinute <= 120) → (requestsInMinute < 120)",
+      "advice": "The baseline killed the mutant at `requestsInMinute = 120`: the original returns `true` as expected, but the mutant returns `false`. At `121`, both return `false`, so that case does not distinguish them. No additional boundary case is needed.",
+      "brief": "**Case brief:** The rule allows the 120th request and denies the 121st. The baseline already kills the mutant: it wrongly denies the 120th request, while both versions correctly deny the 121st. No candidate was proposed, and no proof trials were needed.\n\n**Next action:** Keep the existing boundary test. No new regression test is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [120] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                120
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": false
+            },
+            {
+              "args": [
+                121
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T00:27:26.684Z"
+    },
+    {
+      "id": "payout-floor",
+      "title": "Credits can be paid out starting at 2,000 cents",
+      "change": "(balanceCents >= 2000) → (balanceCents > 2000)",
+      "advice": "The mutant survived because both rules return `false` at 1,999 cents and `true` at 3,000 cents. Neither baseline test checks the exact payout threshold.\n\nAdd the in-domain boundary test `{\"args\":[2000],\"expected\":true}`. At 2,000 cents, the original `>=` returns `true` and the mutant `>` returns `false`. This test is expected to kill the mutant, but it has not been run.",
+      "brief": "**Case brief:** Payouts are allowed starting at 2,000 cents. The mutant survived the baseline tests at 1,999 and 3,000 cents. At exactly 2,000 cents, all three verification trials returned `true` for the original and `false` for the mutant, confirming the kill.\n\n**Next action:** Add a regression test asserting that a payout is allowed at exactly 2,000 cents.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          2000
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [2000] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                1999
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                3000
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T00:41:14.202Z"
+    },
+    {
+      "id": "idempotency-ttl",
+      "title": "Duplicate invoice requests are cached for less than 24 hours",
+      "change": "(elapsedHours < 24) → (elapsedHours <= 24)",
+      "advice": "The mutant survived because both baseline cases agree with the original: `12` returns `true`, and `48` returns `false`.\n\nAdd `{\"args\":[24],\"expected\":false}`. At exactly 24 hours, the original `< 24` returns `false`, while the mutant `<= 24` returns `true`. This in-domain boundary case should kill the mutant, but it hasn’t been run.",
+      "brief": "**Case brief:** Duplicate invoice requests are cached only when they are less than 24 hours old. The mutant survived the baseline tests at 12 and 48 hours. At exactly 24 hours, all three verification trials returned `false` for the original and `true` for the mutant, confirming a verified kill.\n\n**Next action:** Add a regression test asserting that a duplicate invoice request at exactly 24 hours is not cached (`false`).",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          24
+        ],
+        "expected": false
+      },
+      "status": "protected",
+      "proof": "Input [24] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                12
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                48
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T00:54:55.143Z"
+    },
+    {
+      "id": "upload-quota",
+      "title": "An upload may reach exactly 500 MiB",
+      "change": "(uploadMiB <= 500) → (uploadMiB < 500)",
+      "advice": "The mutant survived because both comparisons accept 499 MiB and reject 501 MiB. Neither baseline test checks the exact limit.\n\nAdd the in-domain test `{\"args\":[500],\"expected\":true}`. At 500 MiB, the original `<=` returns `true` and the mutant `<` returns `false`, so this test should kill the mutant. That result has not been verified by a test run.",
+      "brief": "**Case brief:** The mutant survived the existing tests at 499 and 501 MiB. At exactly 500 MiB, the rule permits the upload. In all three trials, the original accepted it and the mutant rejected it, verifying the kill.\n\n**Next action:** Add a regression test asserting that a 500 MiB upload is accepted.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          500
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [500] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                499
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                501
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T01:08:38.369Z"
+    },
+    {
+      "id": "low-credit-alert",
+      "title": "Alert only below 100 remaining credits",
+      "change": "(remainingCredits < 100) → (remainingCredits <= 100)",
+      "advice": "The baseline confirms the mutant was killed at `remainingCredits = 100`: the original returns `false`, matching the expected result, while the mutant returns `true`. At `99`, both return `true`, so that test does not distinguish them. No additional boundary test is needed for this mutant.",
+      "brief": "**Case brief:** The baseline already kills the mutant at 100 credits: the rule requires no alert, the original returns `false`, and the mutant returns `true`. At 99 credits, both correctly alert. No candidate was proposed, and proof trials were not needed.\n\n**Next action:** Keep the existing boundary test; no new regression is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [100] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                99
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                100
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T01:22:15.196Z"
+    },
+    {
+      "id": "sandbox-quota",
+      "title": "Suspend a sandbox only above 500 events",
+      "change": "(dailyEvents > 500) → (dailyEvents >= 500)",
+      "advice": "The mutant survived because both implementations match the expected results at `0` and `600`. The baseline does not test the threshold itself.\n\nAdd `{\"args\":[500],\"expected\":false}`. This in-domain case distinguishes the rules: `500 > 500` is false, while `500 >= 500` is true. It should kill the mutant, but that has not been verified by a test run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at 0 and 600 events. At exactly 500 events, the rule requires no suspension. In all three verification trials, the original returned `false` and the mutant returned `true`, confirming that the proposed boundary test kills the mutant.\n\n**Next action:** Add a regression test asserting that the sandbox is not suspended at exactly 500 events.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          500
+        ],
+        "expected": false
+      },
+      "status": "protected",
+      "proof": "Input [500] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                600
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            },
+            {
+              "original": false,
+              "mutant": true
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T01:36:02.712Z"
+    },
+    {
+      "id": "discount-tier",
+      "title": "Volume discount starts at 100 billable licenses",
+      "change": "(licenses >= 100) → (licenses > 100)",
+      "advice": "The mutant survived because both rules return `false` at 50 licenses and `true` at 200 licenses. Neither baseline test checks the threshold itself.\n\nAdd the in-domain test `{\"args\":[100],\"expected\":true}`. At exactly 100 licenses, the original `>= 100` returns `true`, while the mutant `> 100` returns `false`. This test should kill the mutant, but that has not been verified by a run.",
+      "brief": "**Case brief:** The volume discount starts at 100 billable licenses. The baseline tests at 50 and 200 did not distinguish the mutant from the original. At exactly 100 licenses, the original returned `true` and the mutant returned `false` in all three verification trials, confirming the kill.\n\n**Next action:** Add a regression test asserting that 100 billable licenses qualify for the discount.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          100
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [100] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                50
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            },
+            {
+              "args": [
+                200
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T01:49:45.758Z"
+    },
+    {
+      "id": "usage-close",
+      "title": "Late usage can arrive for less than 48 hours",
+      "change": "(hoursAfterCycle < 48) → (hoursAfterCycle <= 48)",
+      "advice": "The baseline killed the mutant at `hoursAfterCycle = 48`: the expected result is `false`, which the original `< 48` returns, while the mutant `<= 48` returns `true`. At `47`, both return `true`, so that case does not distinguish them. No additional boundary case is needed.",
+      "brief": "**Case brief:** Late usage is allowed only before 48 hours. At 47 hours, both the original and the mutant return `true`. At 48 hours, the original correctly returns `false`, but the mutant returns `true`, so the baseline already kills the mutant.\n\n**Next action:** Keep the existing boundary test. No new regression test or proof trial is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [48] | expected false | original false | mutant true",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                47
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                48
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": true
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T02:03:23.153Z"
+    },
+    {
+      "id": "seat-release",
+      "title": "Deactivated seats can be restored through day 14",
+      "change": "(daysDeactivated <= 14) → (daysDeactivated < 14)",
+      "advice": "The mutant survived because both baseline tests agree with both rules: day 0 allows restoration, and day 16 does not.\n\nAdd the in-domain boundary test `{\"args\":[14],\"expected\":true}`. The original allows restoration on day 14 (`14 <= 14`), while the mutant rejects it (`14 < 14`). This test should kill the mutant, but that has not been verified by a test run.",
+      "brief": "**Case brief:** The rule permits restoring deactivated seats through day 14, inclusive. The mutant survived the existing tests for days 0 and 16. In all three verification trials for day 14, the original returned `true` as expected and the mutant returned `false`, confirming a kill.\n\n**Next action:** Add a regression test asserting that a deactivated seat can be restored on day 14.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          14
+        ],
+        "expected": true
+      },
+      "status": "protected",
+      "proof": "Input [14] | expected true | original true | mutant false",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "original": true,
+              "mutant": true
+            },
+            {
+              "args": [
+                16
+              ],
+              "expected": false,
+              "original": false,
+              "mutant": false
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            },
+            {
+              "original": true,
+              "mutant": false
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T02:17:10.225Z"
+    },
+    {
+      "id": "compute-block",
+      "title": "Compute time is charged in started 15-minute blocks",
+      "change": "ceil((minutes / 15)) → floor((minutes / 15))",
+      "advice": "The mutant survived because both baseline inputs (0 and 30) are exact multiples of 15, so rounding up and rounding down give the same result.\n\nAdd `{\"args\":[16],\"expected\":2}`. At 16 minutes, the second block has just started. The original should return `2` and the mutant should return `1`. This test is predicted to kill the mutant but has not been run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at 0 and 30 minutes. At 16 minutes, the billing rule requires 2 blocks. In all three verification trials, the original returned 2 and the mutant returned 1, confirming the kill.\n\n**Next action:** Add a regression test asserting that 16 minutes is billed as 2 blocks.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          16
+        ],
+        "expected": 2
+      },
+      "status": "protected",
+      "proof": "Input [16] | expected 2 | original 2 | mutant 1",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                0
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            },
+            {
+              "args": [
+                30
+              ],
+              "expected": 2,
+              "original": 2,
+              "mutant": 2
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": 2,
+              "mutant": 1
+            },
+            {
+              "original": 2,
+              "mutant": 1
+            },
+            {
+              "original": 2,
+              "mutant": 1
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T02:30:52.854Z"
+    },
+    {
+      "id": "backup-block",
+      "title": "Backup storage is charged in started GiB blocks",
+      "change": "ceil((storedMiB / 1024)) → round((storedMiB / 1024))",
+      "advice": "The baseline killed the mutant at `storedMiB = 511`: the original returns the expected `1` block, while the mutant returns `0`. At `2048` MiB, both return the expected `2` blocks. No additional boundary case is needed to kill this mutant.",
+      "brief": "**Case brief:** The baseline already kills the mutant. For input `511`, the rule requires 1 started GiB block; the original returns 1, but the mutant returns 0. At `2048`, both return the expected 2.\n\n**Next action:** Keep the existing test. No new regression or proof trial is needed, and the independent quality gate remains unassessed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [511] | expected 1 | original 1 | mutant 0",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                511
+              ],
+              "expected": 1,
+              "original": 1,
+              "mutant": 0
+            },
+            {
+              "args": [
+                2048
+              ],
+              "expected": 2,
+              "original": 2,
+              "mutant": 2
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T02:44:29.722Z"
+    },
+    {
+      "id": "metered-overage",
+      "title": "Bill only events beyond the included allowance",
+      "change": "max(0, (events - includedEvents)) → max(0, (events - (includedEvents - 1)))",
+      "advice": "The mutant survived because both baseline cases are far enough below the allowance that both formulas return `0`.\n\nAdd the in-domain boundary case `{\"args\":[15,15],\"expected\":0}`. At exactly the allowance, the original returns `0`, while the mutant is predicted to return `1` because it subtracts one from the allowance. This should distinguish the two, but the test has not been run.",
+      "brief": "**Case brief:** The mutant survived both baseline tests. At the exact allowance boundary `(15, 15)`, the rule requires a charge of `0`. In all three verification trials, the original returned `0` and the mutant returned `1`, confirming the kill.\n\n**Next action:** Add a regression test asserting that `(15, 15)` returns `0`.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          15,
+          15
+        ],
+        "expected": 0
+      },
+      "status": "protected",
+      "proof": "Input [15, 15] | expected 0 | original 0 | mutant 1",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                12,
+                15
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            },
+            {
+              "args": [
+                0,
+                20
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": 0,
+              "mutant": 1
+            },
+            {
+              "original": 0,
+              "mutant": 1
+            },
+            {
+              "original": 0,
+              "mutant": 1
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T02:58:17.601Z"
+    },
+    {
+      "id": "credit-cap",
+      "title": "Apply credits up to the full invoice subtotal",
+      "change": "min(availableCents, subtotalCents) → min(availableCents, max(0, (subtotalCents - 1)))",
+      "advice": "The baseline killed the mutant. For `(availableCents, subtotalCents) = (100, 100)`, the original returns the expected `100`, but the mutant returns `99`. The `(25, 100)` case does not distinguish them: both return `25`.\n\nThe baseline already covers the full-subtotal boundary, so no additional boundary case is needed.",
+      "brief": "**Case brief:** The baseline already kills the mutant at the full-subtotal boundary. For a credit of 100 on a subtotal of 100, the expected and original results are 100, but the mutant returns 99. The partial-credit case (25 on 100) does not distinguish them.\n\n**Next action:** Keep the existing boundary test; no new regression is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [100, 100] | expected 100 | original 100 | mutant 99",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                25,
+                100
+              ],
+              "expected": 25,
+              "original": 25,
+              "mutant": 25
+            },
+            {
+              "args": [
+                100,
+                100
+              ],
+              "expected": 100,
+              "original": 100,
+              "mutant": 99
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T03:11:54.352Z"
+    },
+    {
+      "id": "proration",
+      "title": "Prorated monthly price is rounded to the nearest cent",
+      "change": "round(((priceCents * daysUsed) / 30)) → floor(((priceCents * daysUsed) / 30))",
+      "advice": "The mutant survived because both baseline inputs produce exact whole-cent amounts, where `round` and `floor` agree.\n\nAdd `{\"args\":[16,1],\"expected\":1}`. This in-domain case gives \\(16/30 \\approx 0.533\\) cents, just above the half-cent boundary. The original should return `1`, while the mutant should return `0`. This case is predicted to distinguish them, but it has not been run.",
+      "brief": "**Case brief:** The mutant survived both baseline cases. For the proposed case `[16, 1]`, the expected prorated price is 1 cent. In all three verification trials, the original returned 1 cent and the mutant returned 0, confirming the kill.\n\n**Next action:** Add `[16, 1]` with an expected result of 1 cent as a regression test.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          16,
+          1
+        ],
+        "expected": 1
+      },
+      "status": "protected",
+      "proof": "Input [16, 1] | expected 1 | original 1 | mutant 0",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                3000,
+                15
+              ],
+              "expected": 1500,
+              "original": 1500,
+              "mutant": 1500
+            },
+            {
+              "args": [
+                2999,
+                0
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": 1,
+              "mutant": 0
+            },
+            {
+              "original": 1,
+              "mutant": 0
+            },
+            {
+              "original": 1,
+              "mutant": 0
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T03:25:43.006Z"
+    },
+    {
+      "id": "carryover-cap",
+      "title": "Carry over unused usage up to 500 credits",
+      "change": "min(unusedCredits, 500) → min(unusedCredits, 499)",
+      "advice": "The mutant survived because both baseline inputs are at or below 499, where the original and mutant agree.\n\nAdd `{\"args\":[500],\"expected\":500}`. This in-domain boundary case is the first integer input where the rules differ: the original returns 500, while the mutant returns 499. It should kill the mutant, but the test has not been run.",
+      "brief": "**Case brief:** The mutant survived the baseline tests at 12 and 499 credits. At the 500-credit cap, all three verification trials returned 500 for the original and 499 for the mutant, confirming a kill.\n\n**Next action:** Add a regression test asserting that 500 unused credits carry over as 500.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          500
+        ],
+        "expected": 500
+      },
+      "status": "protected",
+      "proof": "Input [500] | expected 500 | original 500 | mutant 499",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                499
+              ],
+              "expected": 499,
+              "original": 499,
+              "mutant": 499
+            },
+            {
+              "args": [
+                12
+              ],
+              "expected": 12,
+              "original": 12,
+              "mutant": 12
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": 500,
+              "mutant": 499
+            },
+            {
+              "original": 500,
+              "mutant": 499
+            },
+            {
+              "original": 500,
+              "mutant": 499
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T03:39:23.442Z"
+    },
+    {
+      "id": "prepaid-balance",
+      "title": "Prepaid balance after use cannot go negative",
+      "change": "max(0, (prepaidCredits - usedCredits)) → (prepaidCredits - usedCredits)",
+      "advice": "The mutant survived because neither baseline case uses more credits than are prepaid. When `usedCredits <= prepaidCredits`, the zero clamp does not change the result.\n\nAdd `{\"args\":[300,301],\"expected\":0}`. This is one credit past the equality boundary, and both inputs are in range. By inspection, the original returns `0` and the mutant returns `-1`; the proposed test has not been run.",
+      "brief": "**Case brief:** The mutant survived the existing tests for exact and partial use. The proposed case, `(300, 301)`, tests use above the prepaid balance. In all three verification trials, the original returned the expected `0`, while the mutant returned `-1`, violating the non-negative balance rule.\n\n**Next action:** Add `(300, 301) → 0` as a regression test.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": {
+        "args": [
+          300,
+          301
+        ],
+        "expected": 0
+      },
+      "status": "protected",
+      "proof": "Input [300, 301] | expected 0 | original 0 | mutant -1",
+      "details": {
+        "probe": {
+          "status": "survived",
+          "vectors": [
+            {
+              "args": [
+                300,
+                300
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            },
+            {
+              "args": [
+                300,
+                200
+              ],
+              "expected": 100,
+              "original": 100,
+              "mutant": 100
+            }
+          ]
+        },
+        "proof": {
+          "status": "verified-kill",
+          "trials": [
+            {
+              "original": 0,
+              "mutant": -1
+            },
+            {
+              "original": 0,
+              "mutant": -1
+            },
+            {
+              "original": 0,
+              "mutant": -1
+            }
+          ]
+        }
+      },
+      "time": "2026-12-19T03:53:08.444Z"
+    },
+    {
+      "id": "tax-rounding",
+      "title": "Sales tax at 8.25% rounds to the nearest cent",
+      "change": "round(((taxableCents * 825) / 10000)) → ceil(((taxableCents * 825) / 10000))",
+      "advice": "The baseline killed the mutant. At `taxableCents = 100`, the unrounded tax is 8.25 cents: the original rounds to the expected 8 cents, while the mutant rounds up to 9. At `taxableCents = 0`, both return the expected 0, so that case does not distinguish them. No additional boundary case is needed.",
+      "brief": "**Case brief:** The baseline already kills the mutant: on input `100`, the expected and original results are `8` cents, while the mutant returns `9`. The `0` case does not distinguish them. No candidate was proposed, and no proof trials were needed.\n\n**Next action:** Keep the existing test; no new regression is needed.",
+      "gate": {
+        "status": "PASS",
+        "reason": "Quality gate passed for the current HEAD",
+        "revision": "3fb86ed1215a4131d9d8ed08bb8576143932b3a2",
+        "url": "https://sonarcloud.io/project/overview?id=Prince2347X_daybreak"
+      },
+      "candidate": null,
+      "status": "caught",
+      "proof": "Input [100] | expected 8 | original 8 | mutant 9",
+      "details": {
+        "probe": {
+          "status": "killed",
+          "vectors": [
+            {
+              "args": [
+                100
+              ],
+              "expected": 8,
+              "original": 8,
+              "mutant": 9
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 0,
+              "original": 0,
+              "mutant": 0
+            }
+          ]
+        },
+        "proof": {
+          "status": "not-needed",
+          "trials": []
+        }
+      },
+      "time": "2026-12-19T04:06:42.914Z"
+    }
+  ],
+  "total": 28,
+  "mode": "live",
+  "started": "2026-12-18T21:56:35.069Z",
+  "updated": "2026-12-19T05:25:50.288Z",
+  "finished": true,
+  "exported": {
+    "time": "2026-12-19T05:25:51.232Z",
+    "count": 18
+  },
+  "events": [
+    {
+      "time": "2026-12-18T21:56:35.073Z",
+      "label": "Shift opened"
+    },
+    {
+      "time": "2026-12-18T21:56:35.074Z",
+      "label": "trial-expiry / start"
+    },
+    {
+      "time": "2026-12-18T21:56:35.095Z",
+      "label": "trial-expiry / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T21:56:35.100Z",
+      "label": "trial-expiry / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T21:56:35.103Z",
+      "label": "trial-expiry / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T21:56:35.104Z",
+      "label": "trial-expiry / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T21:56:35.105Z",
+      "label": "trial-expiry / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T21:56:35.110Z",
+      "label": "trial-expiry / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T21:56:35.113Z",
+      "label": "trial-expiry / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T21:56:35.114Z",
+      "label": "trial-expiry / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T21:56:35.115Z",
+      "label": "trial-expiry / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T21:56:38.309Z",
+      "label": "trial-expiry / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T21:56:38.311Z",
+      "label": "trial-expiry / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T21:56:38.312Z",
+      "label": "trial-expiry / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T21:56:38.312Z",
+      "label": "trial-expiry / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T21:56:43.220Z",
+      "label": "trial-expiry / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T21:56:43.222Z",
+      "label": "trial-expiry / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T21:56:43.223Z",
+      "label": "trial-expiry / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T21:56:43.224Z",
+      "label": "trial-expiry / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T21:56:43.226Z",
+      "label": "trial-expiry / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T21:56:43.228Z",
+      "label": "trial-expiry / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T21:56:43.229Z",
+      "label": "trial-expiry / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T21:56:43.230Z",
+      "label": "trial-expiry / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T21:56:46.002Z",
+      "label": "trial-expiry / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T21:56:46.003Z",
+      "label": "trial-expiry / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T21:56:46.004Z",
+      "label": "trial-expiry / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T21:56:46.005Z",
+      "label": "trial-expiry / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T21:56:46.551Z",
+      "label": "trial-expiry / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T21:56:46.553Z",
+      "label": "trial-expiry / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T21:56:46.554Z",
+      "label": "trial-expiry / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T21:56:46.555Z",
+      "label": "trial-expiry / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T21:56:46.556Z",
+      "label": "trial-expiry / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T21:56:46.557Z",
+      "label": "trial-expiry / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T21:56:46.559Z",
+      "label": "trial-expiry / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T21:56:46.560Z",
+      "label": "trial-expiry / protected"
+    },
+    {
+      "time": "2026-12-18T21:56:46.561Z",
+      "label": "Next case scheduled for 2026-12-18T22:10:17.292Z"
+    },
+    {
+      "time": "2026-12-18T22:10:17.297Z",
+      "label": "seat-limit / start"
+    },
+    {
+      "time": "2026-12-18T22:10:17.306Z",
+      "label": "seat-limit / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T22:10:17.307Z",
+      "label": "seat-limit / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T22:10:17.310Z",
+      "label": "seat-limit / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T22:10:17.311Z",
+      "label": "seat-limit / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T22:10:17.314Z",
+      "label": "seat-limit / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T22:10:17.316Z",
+      "label": "seat-limit / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T22:10:17.318Z",
+      "label": "seat-limit / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T22:10:17.319Z",
+      "label": "seat-limit / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T22:10:17.320Z",
+      "label": "seat-limit / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T22:10:19.566Z",
+      "label": "seat-limit / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T22:10:19.569Z",
+      "label": "seat-limit / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T22:10:19.570Z",
+      "label": "seat-limit / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T22:10:19.571Z",
+      "label": "seat-limit / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T22:10:19.573Z",
+      "label": "seat-limit / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T22:10:19.575Z",
+      "label": "seat-limit / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T22:10:19.576Z",
+      "label": "seat-limit / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T22:10:19.577Z",
+      "label": "seat-limit / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T22:10:19.578Z",
+      "label": "seat-limit / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T22:10:19.580Z",
+      "label": "seat-limit / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T22:10:19.582Z",
+      "label": "seat-limit / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T22:10:19.583Z",
+      "label": "seat-limit / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T22:10:22.524Z",
+      "label": "seat-limit / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T22:10:22.527Z",
+      "label": "seat-limit / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T22:10:22.529Z",
+      "label": "seat-limit / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T22:10:22.530Z",
+      "label": "seat-limit / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T22:10:23.139Z",
+      "label": "seat-limit / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T22:10:23.141Z",
+      "label": "seat-limit / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T22:10:23.143Z",
+      "label": "seat-limit / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T22:10:23.144Z",
+      "label": "seat-limit / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T22:10:23.145Z",
+      "label": "seat-limit / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T22:10:23.148Z",
+      "label": "seat-limit / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:10:23.150Z",
+      "label": "seat-limit / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:10:23.151Z",
+      "label": "seat-limit / caught"
+    },
+    {
+      "time": "2026-12-18T22:10:23.152Z",
+      "label": "Next case scheduled for 2026-12-18T22:23:59.515Z"
+    },
+    {
+      "time": "2026-12-18T22:23:59.521Z",
+      "label": "minimum-charge / start"
+    },
+    {
+      "time": "2026-12-18T22:23:59.528Z",
+      "label": "minimum-charge / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T22:23:59.530Z",
+      "label": "minimum-charge / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T22:23:59.531Z",
+      "label": "minimum-charge / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T22:23:59.533Z",
+      "label": "minimum-charge / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T22:23:59.535Z",
+      "label": "minimum-charge / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T22:23:59.537Z",
+      "label": "minimum-charge / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T22:23:59.538Z",
+      "label": "minimum-charge / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T22:23:59.540Z",
+      "label": "minimum-charge / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T22:23:59.541Z",
+      "label": "minimum-charge / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T22:24:03.465Z",
+      "label": "minimum-charge / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T22:24:03.467Z",
+      "label": "minimum-charge / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T22:24:03.469Z",
+      "label": "minimum-charge / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T22:24:03.471Z",
+      "label": "minimum-charge / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T22:24:08.220Z",
+      "label": "minimum-charge / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T22:24:08.223Z",
+      "label": "minimum-charge / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T22:24:08.225Z",
+      "label": "minimum-charge / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T22:24:08.227Z",
+      "label": "minimum-charge / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T22:24:08.229Z",
+      "label": "minimum-charge / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T22:24:08.232Z",
+      "label": "minimum-charge / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T22:24:08.234Z",
+      "label": "minimum-charge / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T22:24:08.235Z",
+      "label": "minimum-charge / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T22:24:10.824Z",
+      "label": "minimum-charge / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T22:24:10.827Z",
+      "label": "minimum-charge / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T22:24:10.828Z",
+      "label": "minimum-charge / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T22:24:10.830Z",
+      "label": "minimum-charge / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T22:24:11.284Z",
+      "label": "minimum-charge / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T22:24:11.287Z",
+      "label": "minimum-charge / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T22:24:11.289Z",
+      "label": "minimum-charge / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T22:24:11.290Z",
+      "label": "minimum-charge / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T22:24:11.291Z",
+      "label": "minimum-charge / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T22:24:11.294Z",
+      "label": "minimum-charge / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:24:11.296Z",
+      "label": "minimum-charge / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:24:11.297Z",
+      "label": "minimum-charge / protected"
+    },
+    {
+      "time": "2026-12-18T22:24:11.299Z",
+      "label": "Next case scheduled for 2026-12-18T22:37:41.738Z"
+    },
+    {
+      "time": "2026-12-18T22:37:41.741Z",
+      "label": "overage-alert / start"
+    },
+    {
+      "time": "2026-12-18T22:37:41.748Z",
+      "label": "overage-alert / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T22:37:41.752Z",
+      "label": "overage-alert / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T22:37:41.755Z",
+      "label": "overage-alert / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T22:37:41.757Z",
+      "label": "overage-alert / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T22:37:41.759Z",
+      "label": "overage-alert / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T22:37:41.762Z",
+      "label": "overage-alert / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T22:37:41.764Z",
+      "label": "overage-alert / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T22:37:41.766Z",
+      "label": "overage-alert / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T22:37:41.768Z",
+      "label": "overage-alert / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T22:37:43.307Z",
+      "label": "overage-alert / error"
+    },
+    {
+      "time": "2026-12-18T22:37:43.309Z",
+      "label": "Next case scheduled for 2026-12-18T22:51:23.961Z"
+    },
+    {
+      "time": "2026-12-18T22:51:23.968Z",
+      "label": "coupon-expiry / start"
+    },
+    {
+      "time": "2026-12-18T22:51:23.976Z",
+      "label": "coupon-expiry / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T22:51:23.980Z",
+      "label": "coupon-expiry / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T22:51:23.984Z",
+      "label": "coupon-expiry / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T22:51:23.988Z",
+      "label": "coupon-expiry / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T22:51:23.990Z",
+      "label": "coupon-expiry / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T22:51:23.994Z",
+      "label": "coupon-expiry / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T22:51:23.997Z",
+      "label": "coupon-expiry / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T22:51:24.000Z",
+      "label": "coupon-expiry / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T22:51:24.002Z",
+      "label": "coupon-expiry / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T22:51:27.510Z",
+      "label": "coupon-expiry / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T22:51:27.521Z",
+      "label": "coupon-expiry / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T22:51:27.525Z",
+      "label": "coupon-expiry / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T22:51:27.529Z",
+      "label": "coupon-expiry / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T22:51:31.734Z",
+      "label": "coupon-expiry / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T22:51:31.736Z",
+      "label": "coupon-expiry / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T22:51:31.737Z",
+      "label": "coupon-expiry / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T22:51:31.738Z",
+      "label": "coupon-expiry / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T22:51:31.740Z",
+      "label": "coupon-expiry / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T22:51:31.741Z",
+      "label": "coupon-expiry / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T22:51:31.742Z",
+      "label": "coupon-expiry / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T22:51:31.743Z",
+      "label": "coupon-expiry / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T22:51:35.284Z",
+      "label": "coupon-expiry / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T22:51:35.287Z",
+      "label": "coupon-expiry / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T22:51:35.289Z",
+      "label": "coupon-expiry / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T22:51:35.291Z",
+      "label": "coupon-expiry / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T22:51:36.332Z",
+      "label": "coupon-expiry / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T22:51:36.336Z",
+      "label": "coupon-expiry / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T22:51:36.338Z",
+      "label": "coupon-expiry / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T22:51:36.339Z",
+      "label": "coupon-expiry / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T22:51:36.342Z",
+      "label": "coupon-expiry / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T22:51:36.344Z",
+      "label": "coupon-expiry / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:51:36.347Z",
+      "label": "coupon-expiry / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T22:51:36.349Z",
+      "label": "coupon-expiry / protected"
+    },
+    {
+      "time": "2026-12-18T22:51:36.351Z",
+      "label": "Next case scheduled for 2026-12-18T23:05:06.184Z"
+    },
+    {
+      "time": "2026-12-18T23:05:06.192Z",
+      "label": "refund-window / start"
+    },
+    {
+      "time": "2026-12-18T23:05:06.200Z",
+      "label": "refund-window / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T23:05:06.204Z",
+      "label": "refund-window / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T23:05:06.208Z",
+      "label": "refund-window / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T23:05:06.210Z",
+      "label": "refund-window / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T23:05:06.212Z",
+      "label": "refund-window / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T23:05:06.214Z",
+      "label": "refund-window / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T23:05:06.217Z",
+      "label": "refund-window / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T23:05:06.220Z",
+      "label": "refund-window / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T23:05:06.222Z",
+      "label": "refund-window / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T23:05:09.606Z",
+      "label": "refund-window / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T23:05:09.611Z",
+      "label": "refund-window / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T23:05:09.614Z",
+      "label": "refund-window / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T23:05:09.617Z",
+      "label": "refund-window / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T23:05:13.661Z",
+      "label": "refund-window / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T23:05:13.663Z",
+      "label": "refund-window / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T23:05:13.664Z",
+      "label": "refund-window / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T23:05:13.665Z",
+      "label": "refund-window / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T23:05:13.667Z",
+      "label": "refund-window / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T23:05:13.668Z",
+      "label": "refund-window / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T23:05:13.669Z",
+      "label": "refund-window / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T23:05:13.670Z",
+      "label": "refund-window / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T23:05:17.286Z",
+      "label": "refund-window / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T23:05:17.293Z",
+      "label": "refund-window / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T23:05:17.297Z",
+      "label": "refund-window / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T23:05:17.299Z",
+      "label": "refund-window / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T23:05:18.401Z",
+      "label": "refund-window / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T23:05:18.409Z",
+      "label": "refund-window / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T23:05:18.411Z",
+      "label": "refund-window / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T23:05:18.413Z",
+      "label": "refund-window / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T23:05:18.416Z",
+      "label": "refund-window / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T23:05:18.421Z",
+      "label": "refund-window / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:05:18.426Z",
+      "label": "refund-window / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:05:18.428Z",
+      "label": "refund-window / protected"
+    },
+    {
+      "time": "2026-12-18T23:05:18.430Z",
+      "label": "Next case scheduled for 2026-12-18T23:18:48.407Z"
+    },
+    {
+      "time": "2026-12-18T23:18:48.415Z",
+      "label": "export-retention / start"
+    },
+    {
+      "time": "2026-12-18T23:18:48.421Z",
+      "label": "export-retention / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T23:18:48.425Z",
+      "label": "export-retention / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T23:18:48.429Z",
+      "label": "export-retention / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T23:18:48.432Z",
+      "label": "export-retention / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T23:18:48.436Z",
+      "label": "export-retention / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T23:18:48.439Z",
+      "label": "export-retention / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T23:18:48.443Z",
+      "label": "export-retention / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T23:18:48.446Z",
+      "label": "export-retention / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T23:18:48.448Z",
+      "label": "export-retention / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T23:18:51.136Z",
+      "label": "export-retention / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T23:18:51.145Z",
+      "label": "export-retention / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T23:18:51.151Z",
+      "label": "export-retention / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T23:18:51.155Z",
+      "label": "export-retention / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T23:18:51.160Z",
+      "label": "export-retention / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T23:18:51.164Z",
+      "label": "export-retention / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T23:18:51.168Z",
+      "label": "export-retention / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T23:18:51.171Z",
+      "label": "export-retention / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T23:18:51.174Z",
+      "label": "export-retention / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T23:18:51.178Z",
+      "label": "export-retention / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T23:18:51.180Z",
+      "label": "export-retention / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T23:18:51.183Z",
+      "label": "export-retention / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T23:18:53.886Z",
+      "label": "export-retention / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T23:18:53.892Z",
+      "label": "export-retention / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T23:18:53.896Z",
+      "label": "export-retention / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T23:18:53.899Z",
+      "label": "export-retention / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T23:18:54.939Z",
+      "label": "export-retention / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T23:18:54.947Z",
+      "label": "export-retention / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T23:18:54.950Z",
+      "label": "export-retention / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T23:18:54.953Z",
+      "label": "export-retention / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T23:18:54.956Z",
+      "label": "export-retention / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T23:18:54.960Z",
+      "label": "export-retention / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:18:54.964Z",
+      "label": "export-retention / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:18:54.966Z",
+      "label": "export-retention / caught"
+    },
+    {
+      "time": "2026-12-18T23:18:54.969Z",
+      "label": "Next case scheduled for 2026-12-18T23:32:30.630Z"
+    },
+    {
+      "time": "2026-12-18T23:32:30.635Z",
+      "label": "storage-upgrade / start"
+    },
+    {
+      "time": "2026-12-18T23:32:30.649Z",
+      "label": "storage-upgrade / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T23:32:30.653Z",
+      "label": "storage-upgrade / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T23:32:30.657Z",
+      "label": "storage-upgrade / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T23:32:30.660Z",
+      "label": "storage-upgrade / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T23:32:30.663Z",
+      "label": "storage-upgrade / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T23:32:30.667Z",
+      "label": "storage-upgrade / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T23:32:30.670Z",
+      "label": "storage-upgrade / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T23:32:30.673Z",
+      "label": "storage-upgrade / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T23:32:30.675Z",
+      "label": "storage-upgrade / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T23:32:34.687Z",
+      "label": "storage-upgrade / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T23:32:34.692Z",
+      "label": "storage-upgrade / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T23:32:34.696Z",
+      "label": "storage-upgrade / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T23:32:34.699Z",
+      "label": "storage-upgrade / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T23:32:39.208Z",
+      "label": "storage-upgrade / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T23:32:39.210Z",
+      "label": "storage-upgrade / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T23:32:39.212Z",
+      "label": "storage-upgrade / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T23:32:39.213Z",
+      "label": "storage-upgrade / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T23:32:39.214Z",
+      "label": "storage-upgrade / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T23:32:39.216Z",
+      "label": "storage-upgrade / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T23:32:39.217Z",
+      "label": "storage-upgrade / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T23:32:39.219Z",
+      "label": "storage-upgrade / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T23:32:42.328Z",
+      "label": "storage-upgrade / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T23:32:42.336Z",
+      "label": "storage-upgrade / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T23:32:42.341Z",
+      "label": "storage-upgrade / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T23:32:42.345Z",
+      "label": "storage-upgrade / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T23:32:43.334Z",
+      "label": "storage-upgrade / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T23:32:43.340Z",
+      "label": "storage-upgrade / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T23:32:43.343Z",
+      "label": "storage-upgrade / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T23:32:43.348Z",
+      "label": "storage-upgrade / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T23:32:43.352Z",
+      "label": "storage-upgrade / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T23:32:43.356Z",
+      "label": "storage-upgrade / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:32:43.361Z",
+      "label": "storage-upgrade / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:32:43.363Z",
+      "label": "storage-upgrade / protected"
+    },
+    {
+      "time": "2026-12-18T23:32:43.366Z",
+      "label": "Next case scheduled for 2026-12-18T23:46:12.853Z"
+    },
+    {
+      "time": "2026-12-18T23:46:12.859Z",
+      "label": "collection-grace / start"
+    },
+    {
+      "time": "2026-12-18T23:46:12.869Z",
+      "label": "collection-grace / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T23:46:12.874Z",
+      "label": "collection-grace / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T23:46:12.878Z",
+      "label": "collection-grace / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T23:46:12.883Z",
+      "label": "collection-grace / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T23:46:12.887Z",
+      "label": "collection-grace / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T23:46:12.891Z",
+      "label": "collection-grace / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T23:46:12.894Z",
+      "label": "collection-grace / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T23:46:12.896Z",
+      "label": "collection-grace / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T23:46:12.899Z",
+      "label": "collection-grace / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T23:46:15.276Z",
+      "label": "collection-grace / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T23:46:15.282Z",
+      "label": "collection-grace / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T23:46:15.288Z",
+      "label": "collection-grace / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T23:46:15.292Z",
+      "label": "collection-grace / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-18T23:46:15.296Z",
+      "label": "collection-grace / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-18T23:46:15.300Z",
+      "label": "collection-grace / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-18T23:46:15.302Z",
+      "label": "collection-grace / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-18T23:46:15.305Z",
+      "label": "collection-grace / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-18T23:46:15.308Z",
+      "label": "collection-grace / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-18T23:46:15.311Z",
+      "label": "collection-grace / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-18T23:46:15.313Z",
+      "label": "collection-grace / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-18T23:46:15.315Z",
+      "label": "collection-grace / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-18T23:46:18.918Z",
+      "label": "collection-grace / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-18T23:46:18.928Z",
+      "label": "collection-grace / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-18T23:46:18.934Z",
+      "label": "collection-grace / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-18T23:46:18.938Z",
+      "label": "collection-grace / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-18T23:46:20.045Z",
+      "label": "collection-grace / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-18T23:46:20.052Z",
+      "label": "collection-grace / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-18T23:46:20.057Z",
+      "label": "collection-grace / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-18T23:46:20.061Z",
+      "label": "collection-grace / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-18T23:46:20.065Z",
+      "label": "collection-grace / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-18T23:46:20.070Z",
+      "label": "collection-grace / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:46:20.074Z",
+      "label": "collection-grace / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-18T23:46:20.076Z",
+      "label": "collection-grace / caught"
+    },
+    {
+      "time": "2026-12-18T23:46:20.080Z",
+      "label": "Next case scheduled for 2026-12-18T23:59:55.076Z"
+    },
+    {
+      "time": "2026-12-18T23:59:55.082Z",
+      "label": "invoice-lock / start"
+    },
+    {
+      "time": "2026-12-18T23:59:55.089Z",
+      "label": "invoice-lock / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-18T23:59:55.095Z",
+      "label": "invoice-lock / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-18T23:59:55.099Z",
+      "label": "invoice-lock / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-18T23:59:55.102Z",
+      "label": "invoice-lock / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-18T23:59:55.105Z",
+      "label": "invoice-lock / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-18T23:59:55.109Z",
+      "label": "invoice-lock / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-18T23:59:55.112Z",
+      "label": "invoice-lock / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-18T23:59:55.114Z",
+      "label": "invoice-lock / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-18T23:59:55.117Z",
+      "label": "invoice-lock / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-18T23:59:58.378Z",
+      "label": "invoice-lock / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-18T23:59:58.383Z",
+      "label": "invoice-lock / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-18T23:59:58.392Z",
+      "label": "invoice-lock / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-18T23:59:58.396Z",
+      "label": "invoice-lock / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T00:00:02.673Z",
+      "label": "invoice-lock / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T00:00:02.677Z",
+      "label": "invoice-lock / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T00:00:02.678Z",
+      "label": "invoice-lock / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T00:00:02.680Z",
+      "label": "invoice-lock / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T00:00:02.682Z",
+      "label": "invoice-lock / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T00:00:02.684Z",
+      "label": "invoice-lock / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T00:00:02.685Z",
+      "label": "invoice-lock / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T00:00:02.687Z",
+      "label": "invoice-lock / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T00:00:06.836Z",
+      "label": "invoice-lock / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T00:00:06.844Z",
+      "label": "invoice-lock / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T00:00:06.849Z",
+      "label": "invoice-lock / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T00:00:06.857Z",
+      "label": "invoice-lock / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T00:00:07.865Z",
+      "label": "invoice-lock / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T00:00:07.872Z",
+      "label": "invoice-lock / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T00:00:07.877Z",
+      "label": "invoice-lock / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T00:00:07.880Z",
+      "label": "invoice-lock / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T00:00:07.884Z",
+      "label": "invoice-lock / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T00:00:07.888Z",
+      "label": "invoice-lock / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:00:07.892Z",
+      "label": "invoice-lock / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:00:07.896Z",
+      "label": "invoice-lock / protected"
+    },
+    {
+      "time": "2026-12-19T00:00:07.899Z",
+      "label": "Next case scheduled for 2026-12-19T00:13:37.299Z"
+    },
+    {
+      "time": "2026-12-19T00:13:37.304Z",
+      "label": "renewal-reminder / start"
+    },
+    {
+      "time": "2026-12-19T00:13:37.311Z",
+      "label": "renewal-reminder / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T00:13:37.318Z",
+      "label": "renewal-reminder / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T00:13:37.324Z",
+      "label": "renewal-reminder / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T00:13:37.328Z",
+      "label": "renewal-reminder / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T00:13:37.331Z",
+      "label": "renewal-reminder / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T00:13:37.335Z",
+      "label": "renewal-reminder / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T00:13:37.340Z",
+      "label": "renewal-reminder / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T00:13:37.343Z",
+      "label": "renewal-reminder / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T00:13:37.346Z",
+      "label": "renewal-reminder / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T00:13:40.930Z",
+      "label": "renewal-reminder / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T00:13:40.938Z",
+      "label": "renewal-reminder / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T00:13:40.945Z",
+      "label": "renewal-reminder / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T00:13:40.949Z",
+      "label": "renewal-reminder / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T00:13:45.299Z",
+      "label": "renewal-reminder / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T00:13:45.302Z",
+      "label": "renewal-reminder / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T00:13:45.304Z",
+      "label": "renewal-reminder / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T00:13:45.306Z",
+      "label": "renewal-reminder / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T00:13:45.308Z",
+      "label": "renewal-reminder / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T00:13:45.310Z",
+      "label": "renewal-reminder / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T00:13:45.312Z",
+      "label": "renewal-reminder / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T00:13:45.314Z",
+      "label": "renewal-reminder / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T00:13:48.678Z",
+      "label": "renewal-reminder / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T00:13:48.686Z",
+      "label": "renewal-reminder / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T00:13:48.692Z",
+      "label": "renewal-reminder / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T00:13:48.695Z",
+      "label": "renewal-reminder / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T00:13:49.753Z",
+      "label": "renewal-reminder / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T00:13:49.760Z",
+      "label": "renewal-reminder / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T00:13:49.766Z",
+      "label": "renewal-reminder / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T00:13:49.770Z",
+      "label": "renewal-reminder / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T00:13:49.775Z",
+      "label": "renewal-reminder / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T00:13:49.779Z",
+      "label": "renewal-reminder / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:13:49.784Z",
+      "label": "renewal-reminder / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:13:49.787Z",
+      "label": "renewal-reminder / protected"
+    },
+    {
+      "time": "2026-12-19T00:13:49.790Z",
+      "label": "Next case scheduled for 2026-12-19T00:27:19.522Z"
+    },
+    {
+      "time": "2026-12-19T00:27:19.574Z",
+      "label": "api-burst / start"
+    },
+    {
+      "time": "2026-12-19T00:27:19.580Z",
+      "label": "api-burst / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T00:27:19.584Z",
+      "label": "api-burst / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T00:27:19.589Z",
+      "label": "api-burst / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T00:27:19.593Z",
+      "label": "api-burst / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T00:27:19.597Z",
+      "label": "api-burst / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T00:27:19.601Z",
+      "label": "api-burst / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T00:27:19.606Z",
+      "label": "api-burst / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T00:27:19.609Z",
+      "label": "api-burst / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T00:27:19.612Z",
+      "label": "api-burst / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T00:27:22.704Z",
+      "label": "api-burst / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T00:27:22.710Z",
+      "label": "api-burst / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T00:27:22.715Z",
+      "label": "api-burst / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T00:27:22.720Z",
+      "label": "api-burst / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T00:27:22.725Z",
+      "label": "api-burst / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T00:27:22.729Z",
+      "label": "api-burst / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T00:27:22.732Z",
+      "label": "api-burst / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T00:27:22.735Z",
+      "label": "api-burst / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T00:27:22.738Z",
+      "label": "api-burst / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T00:27:22.742Z",
+      "label": "api-burst / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T00:27:22.745Z",
+      "label": "api-burst / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T00:27:22.747Z",
+      "label": "api-burst / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T00:27:25.577Z",
+      "label": "api-burst / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T00:27:25.584Z",
+      "label": "api-burst / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T00:27:25.591Z",
+      "label": "api-burst / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T00:27:25.596Z",
+      "label": "api-burst / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T00:27:26.649Z",
+      "label": "api-burst / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T00:27:26.657Z",
+      "label": "api-burst / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T00:27:26.662Z",
+      "label": "api-burst / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T00:27:26.667Z",
+      "label": "api-burst / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T00:27:26.672Z",
+      "label": "api-burst / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T00:27:26.676Z",
+      "label": "api-burst / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:27:26.681Z",
+      "label": "api-burst / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:27:26.684Z",
+      "label": "api-burst / caught"
+    },
+    {
+      "time": "2026-12-19T00:27:26.687Z",
+      "label": "Next case scheduled for 2026-12-19T00:41:01.745Z"
+    },
+    {
+      "time": "2026-12-19T00:41:01.749Z",
+      "label": "payout-floor / start"
+    },
+    {
+      "time": "2026-12-19T00:41:01.757Z",
+      "label": "payout-floor / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T00:41:01.763Z",
+      "label": "payout-floor / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T00:41:01.768Z",
+      "label": "payout-floor / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T00:41:01.772Z",
+      "label": "payout-floor / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T00:41:01.776Z",
+      "label": "payout-floor / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T00:41:01.780Z",
+      "label": "payout-floor / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T00:41:01.784Z",
+      "label": "payout-floor / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T00:41:01.787Z",
+      "label": "payout-floor / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T00:41:01.790Z",
+      "label": "payout-floor / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T00:41:05.222Z",
+      "label": "payout-floor / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T00:41:05.232Z",
+      "label": "payout-floor / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T00:41:05.238Z",
+      "label": "payout-floor / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T00:41:05.243Z",
+      "label": "payout-floor / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T00:41:09.671Z",
+      "label": "payout-floor / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T00:41:09.674Z",
+      "label": "payout-floor / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T00:41:09.677Z",
+      "label": "payout-floor / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T00:41:09.679Z",
+      "label": "payout-floor / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T00:41:09.681Z",
+      "label": "payout-floor / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T00:41:09.684Z",
+      "label": "payout-floor / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T00:41:09.686Z",
+      "label": "payout-floor / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T00:41:09.688Z",
+      "label": "payout-floor / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T00:41:13.168Z",
+      "label": "payout-floor / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T00:41:13.177Z",
+      "label": "payout-floor / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T00:41:13.183Z",
+      "label": "payout-floor / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T00:41:13.188Z",
+      "label": "payout-floor / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T00:41:14.165Z",
+      "label": "payout-floor / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T00:41:14.174Z",
+      "label": "payout-floor / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T00:41:14.179Z",
+      "label": "payout-floor / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T00:41:14.184Z",
+      "label": "payout-floor / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T00:41:14.189Z",
+      "label": "payout-floor / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T00:41:14.195Z",
+      "label": "payout-floor / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:41:14.199Z",
+      "label": "payout-floor / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:41:14.203Z",
+      "label": "payout-floor / protected"
+    },
+    {
+      "time": "2026-12-19T00:41:14.206Z",
+      "label": "Next case scheduled for 2026-12-19T00:54:43.968Z"
+    },
+    {
+      "time": "2026-12-19T00:54:43.973Z",
+      "label": "idempotency-ttl / start"
+    },
+    {
+      "time": "2026-12-19T00:54:43.982Z",
+      "label": "idempotency-ttl / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T00:54:43.989Z",
+      "label": "idempotency-ttl / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T00:54:43.995Z",
+      "label": "idempotency-ttl / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T00:54:44.000Z",
+      "label": "idempotency-ttl / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T00:54:44.004Z",
+      "label": "idempotency-ttl / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T00:54:44.008Z",
+      "label": "idempotency-ttl / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T00:54:44.012Z",
+      "label": "idempotency-ttl / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T00:54:44.015Z",
+      "label": "idempotency-ttl / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T00:54:44.018Z",
+      "label": "idempotency-ttl / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T00:54:46.969Z",
+      "label": "idempotency-ttl / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T00:54:46.978Z",
+      "label": "idempotency-ttl / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T00:54:46.984Z",
+      "label": "idempotency-ttl / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T00:54:46.989Z",
+      "label": "idempotency-ttl / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T00:54:50.700Z",
+      "label": "idempotency-ttl / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T00:54:50.704Z",
+      "label": "idempotency-ttl / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T00:54:50.706Z",
+      "label": "idempotency-ttl / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T00:54:50.708Z",
+      "label": "idempotency-ttl / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T00:54:50.711Z",
+      "label": "idempotency-ttl / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T00:54:50.714Z",
+      "label": "idempotency-ttl / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T00:54:50.716Z",
+      "label": "idempotency-ttl / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T00:54:50.718Z",
+      "label": "idempotency-ttl / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T00:54:54.037Z",
+      "label": "idempotency-ttl / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T00:54:54.046Z",
+      "label": "idempotency-ttl / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T00:54:54.053Z",
+      "label": "idempotency-ttl / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T00:54:54.058Z",
+      "label": "idempotency-ttl / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T00:54:55.101Z",
+      "label": "idempotency-ttl / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T00:54:55.111Z",
+      "label": "idempotency-ttl / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T00:54:55.118Z",
+      "label": "idempotency-ttl / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T00:54:55.123Z",
+      "label": "idempotency-ttl / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T00:54:55.128Z",
+      "label": "idempotency-ttl / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T00:54:55.134Z",
+      "label": "idempotency-ttl / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:54:55.139Z",
+      "label": "idempotency-ttl / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T00:54:55.143Z",
+      "label": "idempotency-ttl / protected"
+    },
+    {
+      "time": "2026-12-19T00:54:55.146Z",
+      "label": "Next case scheduled for 2026-12-19T01:08:26.191Z"
+    },
+    {
+      "time": "2026-12-19T01:08:26.195Z",
+      "label": "upload-quota / start"
+    },
+    {
+      "time": "2026-12-19T01:08:26.205Z",
+      "label": "upload-quota / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T01:08:26.211Z",
+      "label": "upload-quota / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T01:08:26.217Z",
+      "label": "upload-quota / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T01:08:26.223Z",
+      "label": "upload-quota / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T01:08:26.226Z",
+      "label": "upload-quota / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T01:08:26.231Z",
+      "label": "upload-quota / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T01:08:26.235Z",
+      "label": "upload-quota / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T01:08:26.238Z",
+      "label": "upload-quota / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T01:08:26.241Z",
+      "label": "upload-quota / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T01:08:29.509Z",
+      "label": "upload-quota / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T01:08:29.515Z",
+      "label": "upload-quota / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T01:08:29.523Z",
+      "label": "upload-quota / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T01:08:29.527Z",
+      "label": "upload-quota / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T01:08:34.161Z",
+      "label": "upload-quota / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T01:08:34.165Z",
+      "label": "upload-quota / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T01:08:34.168Z",
+      "label": "upload-quota / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T01:08:34.170Z",
+      "label": "upload-quota / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T01:08:34.173Z",
+      "label": "upload-quota / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T01:08:34.175Z",
+      "label": "upload-quota / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T01:08:34.178Z",
+      "label": "upload-quota / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T01:08:34.180Z",
+      "label": "upload-quota / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T01:08:37.307Z",
+      "label": "upload-quota / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T01:08:37.314Z",
+      "label": "upload-quota / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T01:08:37.321Z",
+      "label": "upload-quota / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T01:08:37.326Z",
+      "label": "upload-quota / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T01:08:38.327Z",
+      "label": "upload-quota / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T01:08:38.337Z",
+      "label": "upload-quota / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T01:08:38.344Z",
+      "label": "upload-quota / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T01:08:38.349Z",
+      "label": "upload-quota / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T01:08:38.355Z",
+      "label": "upload-quota / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T01:08:38.360Z",
+      "label": "upload-quota / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:08:38.365Z",
+      "label": "upload-quota / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:08:38.369Z",
+      "label": "upload-quota / protected"
+    },
+    {
+      "time": "2026-12-19T01:08:38.372Z",
+      "label": "Next case scheduled for 2026-12-19T01:22:08.414Z"
+    },
+    {
+      "time": "2026-12-19T01:22:08.418Z",
+      "label": "low-credit-alert / start"
+    },
+    {
+      "time": "2026-12-19T01:22:08.430Z",
+      "label": "low-credit-alert / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T01:22:08.436Z",
+      "label": "low-credit-alert / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T01:22:08.443Z",
+      "label": "low-credit-alert / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T01:22:08.447Z",
+      "label": "low-credit-alert / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T01:22:08.452Z",
+      "label": "low-credit-alert / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T01:22:08.457Z",
+      "label": "low-credit-alert / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T01:22:08.461Z",
+      "label": "low-credit-alert / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T01:22:08.465Z",
+      "label": "low-credit-alert / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T01:22:08.468Z",
+      "label": "low-credit-alert / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T01:22:11.130Z",
+      "label": "low-credit-alert / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T01:22:11.141Z",
+      "label": "low-credit-alert / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T01:22:11.148Z",
+      "label": "low-credit-alert / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T01:22:11.153Z",
+      "label": "low-credit-alert / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T01:22:11.158Z",
+      "label": "low-credit-alert / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T01:22:11.163Z",
+      "label": "low-credit-alert / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T01:22:11.167Z",
+      "label": "low-credit-alert / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T01:22:11.171Z",
+      "label": "low-credit-alert / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T01:22:11.174Z",
+      "label": "low-credit-alert / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T01:22:11.178Z",
+      "label": "low-credit-alert / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T01:22:11.181Z",
+      "label": "low-credit-alert / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T01:22:11.183Z",
+      "label": "low-credit-alert / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T01:22:14.098Z",
+      "label": "low-credit-alert / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T01:22:14.105Z",
+      "label": "low-credit-alert / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T01:22:14.112Z",
+      "label": "low-credit-alert / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T01:22:14.117Z",
+      "label": "low-credit-alert / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T01:22:15.159Z",
+      "label": "low-credit-alert / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T01:22:15.166Z",
+      "label": "low-credit-alert / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T01:22:15.172Z",
+      "label": "low-credit-alert / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T01:22:15.177Z",
+      "label": "low-credit-alert / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T01:22:15.181Z",
+      "label": "low-credit-alert / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T01:22:15.187Z",
+      "label": "low-credit-alert / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:22:15.192Z",
+      "label": "low-credit-alert / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:22:15.196Z",
+      "label": "low-credit-alert / caught"
+    },
+    {
+      "time": "2026-12-19T01:22:15.199Z",
+      "label": "Next case scheduled for 2026-12-19T01:35:50.637Z"
+    },
+    {
+      "time": "2026-12-19T01:35:50.641Z",
+      "label": "sandbox-quota / start"
+    },
+    {
+      "time": "2026-12-19T01:35:50.654Z",
+      "label": "sandbox-quota / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T01:35:50.661Z",
+      "label": "sandbox-quota / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T01:35:50.668Z",
+      "label": "sandbox-quota / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T01:35:50.672Z",
+      "label": "sandbox-quota / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T01:35:50.677Z",
+      "label": "sandbox-quota / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T01:35:50.681Z",
+      "label": "sandbox-quota / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T01:35:50.686Z",
+      "label": "sandbox-quota / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T01:35:50.689Z",
+      "label": "sandbox-quota / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T01:35:50.692Z",
+      "label": "sandbox-quota / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T01:35:54.026Z",
+      "label": "sandbox-quota / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T01:35:54.037Z",
+      "label": "sandbox-quota / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T01:35:54.045Z",
+      "label": "sandbox-quota / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T01:35:54.050Z",
+      "label": "sandbox-quota / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T01:35:58.272Z",
+      "label": "sandbox-quota / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T01:35:58.276Z",
+      "label": "sandbox-quota / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T01:35:58.279Z",
+      "label": "sandbox-quota / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T01:35:58.281Z",
+      "label": "sandbox-quota / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T01:35:58.284Z",
+      "label": "sandbox-quota / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T01:35:58.286Z",
+      "label": "sandbox-quota / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T01:35:58.289Z",
+      "label": "sandbox-quota / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T01:35:58.291Z",
+      "label": "sandbox-quota / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T01:36:01.653Z",
+      "label": "sandbox-quota / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T01:36:01.660Z",
+      "label": "sandbox-quota / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T01:36:01.668Z",
+      "label": "sandbox-quota / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T01:36:01.674Z",
+      "label": "sandbox-quota / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T01:36:02.668Z",
+      "label": "sandbox-quota / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T01:36:02.677Z",
+      "label": "sandbox-quota / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T01:36:02.685Z",
+      "label": "sandbox-quota / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T01:36:02.691Z",
+      "label": "sandbox-quota / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T01:36:02.697Z",
+      "label": "sandbox-quota / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T01:36:02.703Z",
+      "label": "sandbox-quota / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:36:02.708Z",
+      "label": "sandbox-quota / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:36:02.712Z",
+      "label": "sandbox-quota / protected"
+    },
+    {
+      "time": "2026-12-19T01:36:02.716Z",
+      "label": "Next case scheduled for 2026-12-19T01:49:32.860Z"
+    },
+    {
+      "time": "2026-12-19T01:49:32.865Z",
+      "label": "discount-tier / start"
+    },
+    {
+      "time": "2026-12-19T01:49:32.875Z",
+      "label": "discount-tier / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T01:49:32.883Z",
+      "label": "discount-tier / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T01:49:32.890Z",
+      "label": "discount-tier / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T01:49:32.896Z",
+      "label": "discount-tier / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T01:49:32.902Z",
+      "label": "discount-tier / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T01:49:32.906Z",
+      "label": "discount-tier / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T01:49:32.911Z",
+      "label": "discount-tier / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T01:49:32.914Z",
+      "label": "discount-tier / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T01:49:32.918Z",
+      "label": "discount-tier / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T01:49:36.418Z",
+      "label": "discount-tier / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T01:49:36.429Z",
+      "label": "discount-tier / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T01:49:36.436Z",
+      "label": "discount-tier / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T01:49:36.440Z",
+      "label": "discount-tier / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T01:49:40.475Z",
+      "label": "discount-tier / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T01:49:40.479Z",
+      "label": "discount-tier / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T01:49:40.482Z",
+      "label": "discount-tier / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T01:49:40.485Z",
+      "label": "discount-tier / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T01:49:40.487Z",
+      "label": "discount-tier / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T01:49:40.490Z",
+      "label": "discount-tier / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T01:49:40.493Z",
+      "label": "discount-tier / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T01:49:40.495Z",
+      "label": "discount-tier / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T01:49:44.700Z",
+      "label": "discount-tier / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T01:49:44.712Z",
+      "label": "discount-tier / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T01:49:44.720Z",
+      "label": "discount-tier / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T01:49:44.726Z",
+      "label": "discount-tier / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T01:49:45.713Z",
+      "label": "discount-tier / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T01:49:45.724Z",
+      "label": "discount-tier / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T01:49:45.732Z",
+      "label": "discount-tier / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T01:49:45.738Z",
+      "label": "discount-tier / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T01:49:45.743Z",
+      "label": "discount-tier / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T01:49:45.749Z",
+      "label": "discount-tier / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:49:45.754Z",
+      "label": "discount-tier / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T01:49:45.758Z",
+      "label": "discount-tier / protected"
+    },
+    {
+      "time": "2026-12-19T01:49:45.761Z",
+      "label": "Next case scheduled for 2026-12-19T02:03:15.083Z"
+    },
+    {
+      "time": "2026-12-19T02:03:15.088Z",
+      "label": "usage-close / start"
+    },
+    {
+      "time": "2026-12-19T02:03:15.098Z",
+      "label": "usage-close / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T02:03:15.107Z",
+      "label": "usage-close / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T02:03:15.115Z",
+      "label": "usage-close / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T02:03:15.121Z",
+      "label": "usage-close / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T02:03:15.126Z",
+      "label": "usage-close / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T02:03:15.129Z",
+      "label": "usage-close / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T02:03:15.131Z",
+      "label": "usage-close / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T02:03:15.134Z",
+      "label": "usage-close / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T02:03:15.136Z",
+      "label": "usage-close / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T02:03:18.301Z",
+      "label": "usage-close / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T02:03:18.312Z",
+      "label": "usage-close / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T02:03:18.320Z",
+      "label": "usage-close / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T02:03:18.328Z",
+      "label": "usage-close / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T02:03:18.335Z",
+      "label": "usage-close / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T02:03:18.341Z",
+      "label": "usage-close / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T02:03:18.346Z",
+      "label": "usage-close / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T02:03:18.351Z",
+      "label": "usage-close / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T02:03:18.355Z",
+      "label": "usage-close / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T02:03:18.360Z",
+      "label": "usage-close / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T02:03:18.364Z",
+      "label": "usage-close / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T02:03:18.368Z",
+      "label": "usage-close / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T02:03:21.958Z",
+      "label": "usage-close / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T02:03:21.969Z",
+      "label": "usage-close / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T02:03:21.978Z",
+      "label": "usage-close / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T02:03:21.984Z",
+      "label": "usage-close / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T02:03:23.109Z",
+      "label": "usage-close / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T02:03:23.117Z",
+      "label": "usage-close / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T02:03:23.125Z",
+      "label": "usage-close / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T02:03:23.131Z",
+      "label": "usage-close / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T02:03:23.137Z",
+      "label": "usage-close / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T02:03:23.143Z",
+      "label": "usage-close / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:03:23.148Z",
+      "label": "usage-close / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:03:23.153Z",
+      "label": "usage-close / caught"
+    },
+    {
+      "time": "2026-12-19T02:03:23.158Z",
+      "label": "Next case scheduled for 2026-12-19T02:16:57.306Z"
+    },
+    {
+      "time": "2026-12-19T02:16:57.312Z",
+      "label": "seat-release / start"
+    },
+    {
+      "time": "2026-12-19T02:16:57.320Z",
+      "label": "seat-release / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T02:16:57.327Z",
+      "label": "seat-release / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T02:16:57.336Z",
+      "label": "seat-release / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T02:16:57.342Z",
+      "label": "seat-release / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T02:16:57.348Z",
+      "label": "seat-release / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T02:16:57.354Z",
+      "label": "seat-release / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T02:16:57.358Z",
+      "label": "seat-release / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T02:16:57.362Z",
+      "label": "seat-release / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T02:16:57.366Z",
+      "label": "seat-release / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T02:17:00.988Z",
+      "label": "seat-release / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T02:17:00.998Z",
+      "label": "seat-release / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T02:17:01.006Z",
+      "label": "seat-release / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T02:17:01.013Z",
+      "label": "seat-release / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T02:17:05.459Z",
+      "label": "seat-release / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T02:17:05.464Z",
+      "label": "seat-release / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T02:17:05.467Z",
+      "label": "seat-release / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T02:17:05.470Z",
+      "label": "seat-release / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T02:17:05.473Z",
+      "label": "seat-release / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T02:17:05.476Z",
+      "label": "seat-release / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T02:17:05.479Z",
+      "label": "seat-release / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T02:17:05.481Z",
+      "label": "seat-release / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T02:17:09.180Z",
+      "label": "seat-release / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T02:17:09.192Z",
+      "label": "seat-release / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T02:17:09.200Z",
+      "label": "seat-release / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T02:17:09.207Z",
+      "label": "seat-release / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T02:17:10.175Z",
+      "label": "seat-release / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T02:17:10.188Z",
+      "label": "seat-release / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T02:17:10.197Z",
+      "label": "seat-release / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T02:17:10.203Z",
+      "label": "seat-release / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T02:17:10.210Z",
+      "label": "seat-release / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T02:17:10.215Z",
+      "label": "seat-release / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:17:10.220Z",
+      "label": "seat-release / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:17:10.225Z",
+      "label": "seat-release / protected"
+    },
+    {
+      "time": "2026-12-19T02:17:10.229Z",
+      "label": "Next case scheduled for 2026-12-19T02:30:39.529Z"
+    },
+    {
+      "time": "2026-12-19T02:30:39.533Z",
+      "label": "compute-block / start"
+    },
+    {
+      "time": "2026-12-19T02:30:39.547Z",
+      "label": "compute-block / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T02:30:39.557Z",
+      "label": "compute-block / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T02:30:39.564Z",
+      "label": "compute-block / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T02:30:39.569Z",
+      "label": "compute-block / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T02:30:39.574Z",
+      "label": "compute-block / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T02:30:39.578Z",
+      "label": "compute-block / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T02:30:39.583Z",
+      "label": "compute-block / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T02:30:39.587Z",
+      "label": "compute-block / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T02:30:39.591Z",
+      "label": "compute-block / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T02:30:43.687Z",
+      "label": "compute-block / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T02:30:43.698Z",
+      "label": "compute-block / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T02:30:43.706Z",
+      "label": "compute-block / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T02:30:43.712Z",
+      "label": "compute-block / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T02:30:48.687Z",
+      "label": "compute-block / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T02:30:48.691Z",
+      "label": "compute-block / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T02:30:48.695Z",
+      "label": "compute-block / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T02:30:48.698Z",
+      "label": "compute-block / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T02:30:48.701Z",
+      "label": "compute-block / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T02:30:48.705Z",
+      "label": "compute-block / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T02:30:48.708Z",
+      "label": "compute-block / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T02:30:48.710Z",
+      "label": "compute-block / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T02:30:52.079Z",
+      "label": "compute-block / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T02:30:52.092Z",
+      "label": "compute-block / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T02:30:52.100Z",
+      "label": "compute-block / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T02:30:52.107Z",
+      "label": "compute-block / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T02:30:52.806Z",
+      "label": "compute-block / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T02:30:52.819Z",
+      "label": "compute-block / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T02:30:52.826Z",
+      "label": "compute-block / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T02:30:52.832Z",
+      "label": "compute-block / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T02:30:52.840Z",
+      "label": "compute-block / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T02:30:52.845Z",
+      "label": "compute-block / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:30:52.850Z",
+      "label": "compute-block / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:30:52.854Z",
+      "label": "compute-block / protected"
+    },
+    {
+      "time": "2026-12-19T02:30:52.859Z",
+      "label": "Next case scheduled for 2026-12-19T02:44:21.752Z"
+    },
+    {
+      "time": "2026-12-19T02:44:21.757Z",
+      "label": "backup-block / start"
+    },
+    {
+      "time": "2026-12-19T02:44:21.765Z",
+      "label": "backup-block / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T02:44:21.774Z",
+      "label": "backup-block / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T02:44:21.782Z",
+      "label": "backup-block / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T02:44:21.788Z",
+      "label": "backup-block / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T02:44:21.795Z",
+      "label": "backup-block / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T02:44:21.801Z",
+      "label": "backup-block / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T02:44:21.807Z",
+      "label": "backup-block / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T02:44:21.811Z",
+      "label": "backup-block / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T02:44:21.815Z",
+      "label": "backup-block / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T02:44:25.429Z",
+      "label": "backup-block / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T02:44:25.438Z",
+      "label": "backup-block / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T02:44:25.446Z",
+      "label": "backup-block / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T02:44:25.453Z",
+      "label": "backup-block / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T02:44:25.460Z",
+      "label": "backup-block / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T02:44:25.465Z",
+      "label": "backup-block / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T02:44:25.470Z",
+      "label": "backup-block / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T02:44:25.475Z",
+      "label": "backup-block / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T02:44:25.479Z",
+      "label": "backup-block / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T02:44:25.483Z",
+      "label": "backup-block / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T02:44:25.487Z",
+      "label": "backup-block / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T02:44:25.491Z",
+      "label": "backup-block / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T02:44:28.609Z",
+      "label": "backup-block / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T02:44:28.622Z",
+      "label": "backup-block / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T02:44:28.631Z",
+      "label": "backup-block / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T02:44:28.639Z",
+      "label": "backup-block / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T02:44:29.683Z",
+      "label": "backup-block / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T02:44:29.694Z",
+      "label": "backup-block / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T02:44:29.702Z",
+      "label": "backup-block / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T02:44:29.709Z",
+      "label": "backup-block / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T02:44:29.714Z",
+      "label": "backup-block / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T02:44:29.717Z",
+      "label": "backup-block / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:44:29.720Z",
+      "label": "backup-block / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:44:29.722Z",
+      "label": "backup-block / caught"
+    },
+    {
+      "time": "2026-12-19T02:44:29.725Z",
+      "label": "Next case scheduled for 2026-12-19T02:58:03.975Z"
+    },
+    {
+      "time": "2026-12-19T02:58:03.979Z",
+      "label": "metered-overage / start"
+    },
+    {
+      "time": "2026-12-19T02:58:03.993Z",
+      "label": "metered-overage / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T02:58:04.004Z",
+      "label": "metered-overage / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T02:58:04.013Z",
+      "label": "metered-overage / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T02:58:04.019Z",
+      "label": "metered-overage / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T02:58:04.024Z",
+      "label": "metered-overage / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T02:58:04.029Z",
+      "label": "metered-overage / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T02:58:04.034Z",
+      "label": "metered-overage / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T02:58:04.038Z",
+      "label": "metered-overage / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T02:58:04.042Z",
+      "label": "metered-overage / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T02:58:08.301Z",
+      "label": "metered-overage / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T02:58:08.315Z",
+      "label": "metered-overage / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T02:58:08.323Z",
+      "label": "metered-overage / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T02:58:08.331Z",
+      "label": "metered-overage / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T02:58:13.178Z",
+      "label": "metered-overage / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T02:58:13.181Z",
+      "label": "metered-overage / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T02:58:13.183Z",
+      "label": "metered-overage / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T02:58:13.185Z",
+      "label": "metered-overage / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T02:58:13.188Z",
+      "label": "metered-overage / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T02:58:13.191Z",
+      "label": "metered-overage / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T02:58:13.193Z",
+      "label": "metered-overage / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T02:58:13.196Z",
+      "label": "metered-overage / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T02:58:16.616Z",
+      "label": "metered-overage / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T02:58:16.626Z",
+      "label": "metered-overage / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T02:58:16.635Z",
+      "label": "metered-overage / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T02:58:16.642Z",
+      "label": "metered-overage / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T02:58:17.552Z",
+      "label": "metered-overage / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T02:58:17.564Z",
+      "label": "metered-overage / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T02:58:17.572Z",
+      "label": "metered-overage / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T02:58:17.579Z",
+      "label": "metered-overage / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T02:58:17.585Z",
+      "label": "metered-overage / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T02:58:17.590Z",
+      "label": "metered-overage / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:58:17.596Z",
+      "label": "metered-overage / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T02:58:17.601Z",
+      "label": "metered-overage / protected"
+    },
+    {
+      "time": "2026-12-19T02:58:17.605Z",
+      "label": "Next case scheduled for 2026-12-19T03:11:46.198Z"
+    },
+    {
+      "time": "2026-12-19T03:11:46.206Z",
+      "label": "credit-cap / start"
+    },
+    {
+      "time": "2026-12-19T03:11:46.218Z",
+      "label": "credit-cap / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T03:11:46.229Z",
+      "label": "credit-cap / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T03:11:46.238Z",
+      "label": "credit-cap / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T03:11:46.244Z",
+      "label": "credit-cap / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T03:11:46.250Z",
+      "label": "credit-cap / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T03:11:46.255Z",
+      "label": "credit-cap / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T03:11:46.261Z",
+      "label": "credit-cap / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T03:11:46.266Z",
+      "label": "credit-cap / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T03:11:46.270Z",
+      "label": "credit-cap / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T03:11:49.755Z",
+      "label": "credit-cap / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T03:11:49.768Z",
+      "label": "credit-cap / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T03:11:49.778Z",
+      "label": "credit-cap / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T03:11:49.787Z",
+      "label": "credit-cap / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T03:11:49.793Z",
+      "label": "credit-cap / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T03:11:49.800Z",
+      "label": "credit-cap / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T03:11:49.805Z",
+      "label": "credit-cap / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T03:11:49.810Z",
+      "label": "credit-cap / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T03:11:49.815Z",
+      "label": "credit-cap / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T03:11:49.821Z",
+      "label": "credit-cap / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T03:11:49.826Z",
+      "label": "credit-cap / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T03:11:49.830Z",
+      "label": "credit-cap / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T03:11:53.275Z",
+      "label": "credit-cap / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T03:11:53.288Z",
+      "label": "credit-cap / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T03:11:53.297Z",
+      "label": "credit-cap / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T03:11:53.305Z",
+      "label": "credit-cap / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T03:11:54.297Z",
+      "label": "credit-cap / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T03:11:54.312Z",
+      "label": "credit-cap / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T03:11:54.322Z",
+      "label": "credit-cap / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T03:11:54.330Z",
+      "label": "credit-cap / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T03:11:54.337Z",
+      "label": "credit-cap / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T03:11:54.344Z",
+      "label": "credit-cap / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:11:54.349Z",
+      "label": "credit-cap / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:11:54.352Z",
+      "label": "credit-cap / caught"
+    },
+    {
+      "time": "2026-12-19T03:11:54.355Z",
+      "label": "Next case scheduled for 2026-12-19T03:25:28.421Z"
+    },
+    {
+      "time": "2026-12-19T03:25:28.426Z",
+      "label": "proration / start"
+    },
+    {
+      "time": "2026-12-19T03:25:28.439Z",
+      "label": "proration / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T03:25:28.448Z",
+      "label": "proration / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T03:25:28.457Z",
+      "label": "proration / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T03:25:28.463Z",
+      "label": "proration / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T03:25:28.469Z",
+      "label": "proration / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T03:25:28.474Z",
+      "label": "proration / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T03:25:28.479Z",
+      "label": "proration / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T03:25:28.484Z",
+      "label": "proration / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T03:25:28.488Z",
+      "label": "proration / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T03:25:33.163Z",
+      "label": "proration / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T03:25:33.176Z",
+      "label": "proration / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T03:25:33.184Z",
+      "label": "proration / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T03:25:33.191Z",
+      "label": "proration / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T03:25:38.005Z",
+      "label": "proration / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T03:25:38.010Z",
+      "label": "proration / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T03:25:38.013Z",
+      "label": "proration / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T03:25:38.017Z",
+      "label": "proration / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T03:25:38.020Z",
+      "label": "proration / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T03:25:38.024Z",
+      "label": "proration / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T03:25:38.027Z",
+      "label": "proration / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T03:25:38.030Z",
+      "label": "proration / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T03:25:41.978Z",
+      "label": "proration / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T03:25:41.989Z",
+      "label": "proration / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T03:25:41.999Z",
+      "label": "proration / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T03:25:42.005Z",
+      "label": "proration / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T03:25:42.953Z",
+      "label": "proration / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T03:25:42.966Z",
+      "label": "proration / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T03:25:42.977Z",
+      "label": "proration / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T03:25:42.983Z",
+      "label": "proration / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T03:25:42.990Z",
+      "label": "proration / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T03:25:42.996Z",
+      "label": "proration / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:25:43.001Z",
+      "label": "proration / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:25:43.006Z",
+      "label": "proration / protected"
+    },
+    {
+      "time": "2026-12-19T03:25:43.010Z",
+      "label": "Next case scheduled for 2026-12-19T03:39:10.644Z"
+    },
+    {
+      "time": "2026-12-19T03:39:10.648Z",
+      "label": "carryover-cap / start"
+    },
+    {
+      "time": "2026-12-19T03:39:10.666Z",
+      "label": "carryover-cap / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T03:39:10.675Z",
+      "label": "carryover-cap / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T03:39:10.682Z",
+      "label": "carryover-cap / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T03:39:10.686Z",
+      "label": "carryover-cap / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T03:39:10.691Z",
+      "label": "carryover-cap / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T03:39:10.696Z",
+      "label": "carryover-cap / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T03:39:10.701Z",
+      "label": "carryover-cap / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T03:39:10.705Z",
+      "label": "carryover-cap / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T03:39:10.709Z",
+      "label": "carryover-cap / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T03:39:15.315Z",
+      "label": "carryover-cap / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T03:39:15.323Z",
+      "label": "carryover-cap / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T03:39:15.333Z",
+      "label": "carryover-cap / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T03:39:15.340Z",
+      "label": "carryover-cap / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T03:39:19.417Z",
+      "label": "carryover-cap / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T03:39:19.423Z",
+      "label": "carryover-cap / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T03:39:19.427Z",
+      "label": "carryover-cap / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T03:39:19.431Z",
+      "label": "carryover-cap / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T03:39:19.434Z",
+      "label": "carryover-cap / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T03:39:19.438Z",
+      "label": "carryover-cap / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T03:39:19.441Z",
+      "label": "carryover-cap / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T03:39:19.444Z",
+      "label": "carryover-cap / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T03:39:22.685Z",
+      "label": "carryover-cap / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T03:39:22.698Z",
+      "label": "carryover-cap / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T03:39:22.706Z",
+      "label": "carryover-cap / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T03:39:22.714Z",
+      "label": "carryover-cap / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T03:39:23.390Z",
+      "label": "carryover-cap / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T03:39:23.402Z",
+      "label": "carryover-cap / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T03:39:23.411Z",
+      "label": "carryover-cap / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T03:39:23.419Z",
+      "label": "carryover-cap / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T03:39:23.426Z",
+      "label": "carryover-cap / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T03:39:23.432Z",
+      "label": "carryover-cap / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:39:23.438Z",
+      "label": "carryover-cap / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:39:23.442Z",
+      "label": "carryover-cap / protected"
+    },
+    {
+      "time": "2026-12-19T03:39:23.446Z",
+      "label": "Next case scheduled for 2026-12-19T03:52:52.867Z"
+    },
+    {
+      "time": "2026-12-19T03:52:52.870Z",
+      "label": "prepaid-balance / start"
+    },
+    {
+      "time": "2026-12-19T03:52:52.884Z",
+      "label": "prepaid-balance / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T03:52:52.893Z",
+      "label": "prepaid-balance / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T03:52:52.900Z",
+      "label": "prepaid-balance / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T03:52:52.904Z",
+      "label": "prepaid-balance / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T03:52:52.907Z",
+      "label": "prepaid-balance / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T03:52:52.910Z",
+      "label": "prepaid-balance / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T03:52:52.913Z",
+      "label": "prepaid-balance / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T03:52:52.915Z",
+      "label": "prepaid-balance / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T03:52:52.918Z",
+      "label": "prepaid-balance / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T03:52:58.917Z",
+      "label": "prepaid-balance / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T03:52:58.931Z",
+      "label": "prepaid-balance / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T03:52:58.941Z",
+      "label": "prepaid-balance / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T03:52:58.948Z",
+      "label": "prepaid-balance / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T03:53:03.735Z",
+      "label": "prepaid-balance / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T03:53:03.741Z",
+      "label": "prepaid-balance / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T03:53:03.745Z",
+      "label": "prepaid-balance / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T03:53:03.748Z",
+      "label": "prepaid-balance / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T03:53:03.752Z",
+      "label": "prepaid-balance / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T03:53:03.755Z",
+      "label": "prepaid-balance / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T03:53:03.759Z",
+      "label": "prepaid-balance / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T03:53:03.761Z",
+      "label": "prepaid-balance / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T03:53:07.430Z",
+      "label": "prepaid-balance / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T03:53:07.445Z",
+      "label": "prepaid-balance / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T03:53:07.455Z",
+      "label": "prepaid-balance / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T03:53:07.462Z",
+      "label": "prepaid-balance / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T03:53:08.387Z",
+      "label": "prepaid-balance / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T03:53:08.402Z",
+      "label": "prepaid-balance / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T03:53:08.413Z",
+      "label": "prepaid-balance / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T03:53:08.421Z",
+      "label": "prepaid-balance / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T03:53:08.428Z",
+      "label": "prepaid-balance / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T03:53:08.434Z",
+      "label": "prepaid-balance / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:53:08.440Z",
+      "label": "prepaid-balance / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T03:53:08.444Z",
+      "label": "prepaid-balance / protected"
+    },
+    {
+      "time": "2026-12-19T03:53:08.448Z",
+      "label": "Next case scheduled for 2026-12-19T04:06:35.090Z"
+    },
+    {
+      "time": "2026-12-19T04:06:35.096Z",
+      "label": "tax-rounding / start"
+    },
+    {
+      "time": "2026-12-19T04:06:35.108Z",
+      "label": "tax-rounding / workflow.step.started input"
+    },
+    {
+      "time": "2026-12-19T04:06:35.119Z",
+      "label": "tax-rounding / workflow.step.finished input"
+    },
+    {
+      "time": "2026-12-19T04:06:35.126Z",
+      "label": "tax-rounding / workflow.checkpointed probe"
+    },
+    {
+      "time": "2026-12-19T04:06:35.130Z",
+      "label": "tax-rounding / workflow.handoff input probe"
+    },
+    {
+      "time": "2026-12-19T04:06:35.133Z",
+      "label": "tax-rounding / workflow.step.started probe"
+    },
+    {
+      "time": "2026-12-19T04:06:35.136Z",
+      "label": "tax-rounding / workflow.step.finished probe"
+    },
+    {
+      "time": "2026-12-19T04:06:35.138Z",
+      "label": "tax-rounding / workflow.checkpointed scout"
+    },
+    {
+      "time": "2026-12-19T04:06:35.141Z",
+      "label": "tax-rounding / workflow.handoff probe scout"
+    },
+    {
+      "time": "2026-12-19T04:06:35.144Z",
+      "label": "tax-rounding / workflow.step.started scout"
+    },
+    {
+      "time": "2026-12-19T04:06:38.365Z",
+      "label": "tax-rounding / workflow.step.finished scout"
+    },
+    {
+      "time": "2026-12-19T04:06:38.378Z",
+      "label": "tax-rounding / workflow.checkpointed propose"
+    },
+    {
+      "time": "2026-12-19T04:06:38.388Z",
+      "label": "tax-rounding / workflow.handoff scout propose"
+    },
+    {
+      "time": "2026-12-19T04:06:38.395Z",
+      "label": "tax-rounding / workflow.step.started propose"
+    },
+    {
+      "time": "2026-12-19T04:06:38.400Z",
+      "label": "tax-rounding / workflow.step.finished propose"
+    },
+    {
+      "time": "2026-12-19T04:06:38.403Z",
+      "label": "tax-rounding / workflow.checkpointed verify"
+    },
+    {
+      "time": "2026-12-19T04:06:38.406Z",
+      "label": "tax-rounding / workflow.handoff propose verify"
+    },
+    {
+      "time": "2026-12-19T04:06:38.408Z",
+      "label": "tax-rounding / workflow.step.started verify"
+    },
+    {
+      "time": "2026-12-19T04:06:38.411Z",
+      "label": "tax-rounding / workflow.step.finished verify"
+    },
+    {
+      "time": "2026-12-19T04:06:38.414Z",
+      "label": "tax-rounding / workflow.checkpointed editor"
+    },
+    {
+      "time": "2026-12-19T04:06:38.417Z",
+      "label": "tax-rounding / workflow.handoff verify editor"
+    },
+    {
+      "time": "2026-12-19T04:06:38.420Z",
+      "label": "tax-rounding / workflow.step.started editor"
+    },
+    {
+      "time": "2026-12-19T04:06:41.726Z",
+      "label": "tax-rounding / workflow.step.finished editor"
+    },
+    {
+      "time": "2026-12-19T04:06:41.740Z",
+      "label": "tax-rounding / workflow.checkpointed gate"
+    },
+    {
+      "time": "2026-12-19T04:06:41.748Z",
+      "label": "tax-rounding / workflow.handoff editor gate"
+    },
+    {
+      "time": "2026-12-19T04:06:41.755Z",
+      "label": "tax-rounding / workflow.step.started gate"
+    },
+    {
+      "time": "2026-12-19T04:06:42.857Z",
+      "label": "tax-rounding / workflow.step.finished gate"
+    },
+    {
+      "time": "2026-12-19T04:06:42.871Z",
+      "label": "tax-rounding / workflow.checkpointed final"
+    },
+    {
+      "time": "2026-12-19T04:06:42.882Z",
+      "label": "tax-rounding / workflow.handoff gate final"
+    },
+    {
+      "time": "2026-12-19T04:06:42.891Z",
+      "label": "tax-rounding / workflow.step.started final"
+    },
+    {
+      "time": "2026-12-19T04:06:42.897Z",
+      "label": "tax-rounding / workflow.step.finished final"
+    },
+    {
+      "time": "2026-12-19T04:06:42.904Z",
+      "label": "tax-rounding / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T04:06:42.909Z",
+      "label": "tax-rounding / workflow.checkpointed"
+    },
+    {
+      "time": "2026-12-19T04:06:42.914Z",
+      "label": "tax-rounding / caught"
+    },
+    {
+      "time": "2026-12-19T04:06:42.918Z",
+      "label": "Shift closed"
+    }
+  ],
+  "voice": {
+    "started": "2026-12-18T21:56:35.069Z",
+    "text": "Good morning. Here’s what happened overnight. We tested twenty-eight billing rules. The most interesting finding was a single extra day of trial access. On day fourteen, the original rule denied access. A simulated change let the customer in. The new test caught that difference three times in a row. Eighteen proposed tests are ready for review. Nine other changes were already covered. One check failed to finish. Start with the overage alert. The quality gate passed at export. Nothing was merged."
+  }
+}

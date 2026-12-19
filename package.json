@@ -11,7 +11,8 @@
     "review": "node --env-file=.env src/export.mjs",
     "crash": "node --test --test-name-pattern=\"process interruption\" test/crew.test.mjs",
     "share": "node src/share.mjs",
-    "voice": "node --env-file-if-exists=.env src/voice.mjs"
+    "voice": "node --env-file-if-exists=.env src/voice.mjs",
+    "build": "node src/site.mjs"
   },
   "keywords": [],
   "author": "",
